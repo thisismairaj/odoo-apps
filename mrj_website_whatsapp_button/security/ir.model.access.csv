@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_mrj_whatsapp_agent_designer,whatsapp agent designer,model_mrj_whatsapp_agent,website.group_website_designer,1,1,1,1
+access_mrj_whatsapp_click_designer,whatsapp click designer,model_mrj_whatsapp_click,website.group_website_designer,1,0,0,1
