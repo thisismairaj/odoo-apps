@@ -1,0 +1,64 @@
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <div class="oe_span12">
+            <h2 class="oe_slogan">404 Monitor: Find Broken Links and Redirect</h2>
+            <h3 class="oe_slogan">See every address visitors hit on your Odoo website that does not exist, and fix it with one click</h3>
+        </div>
+        <div class="oe_span12">
+            <div class="oe_demo oe_picture oe_screenshot">
+                <img src="main_screenshot.png" alt="The 404 errors list with hits, where visitors came from and a suggested page"/>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container oe_dark">
+    <div class="oe_row oe_spaced">
+        <div class="oe_span12">
+            <h2 class="oe_slogan">What it does</h2>
+        </div>
+        <div class="oe_span12">
+            <ul>
+                <li><b>Logs every 404.</b> Each broken address is counted once per website, with the number of hits, when it was
+                    first and last seen, and the page or site the last visitor came from (Google, Facebook, a partner's blog).</li>
+                <li><b>Suggests where it should go.</b> The closest existing page, product, blog post or menu address is shown
+                    next to each broken one, for example /contact suggests /contactus.</li>
+                <li><b>One-click redirect.</b> Click Redirect and a permanent (301) redirect is created with Odoo's own redirect
+                    rules, using the suggestion or the address you type in "Redirect to". Visitors and search engines land on
+                    the right page from then on. Remove redirect undoes it.</li>
+                <li><b>No noise from bots.</b> Hacking scans that hit every website (*.php, /wp-*, /.env, /.git) are skipped by
+                    default. Edit the list in Website settings, or click Ignore on any address.</li>
+                <li><b>Stays small.</b> Addresses nobody has hit for 90 days are removed automatically; redirected ones are
+                    kept as a record.</li>
+            </ul>
+            <div class="oe_demo oe_picture oe_screenshot">
+                <img src="screenshot_redirected.png" alt="An address redirected with one click"/>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <div class="oe_span12">
+            <h2 class="oe_slogan">How to use it</h2>
+        </div>
+        <div class="oe_span12">
+            <ol>
+                <li>Install the app. It starts counting straight away.</li>
+                <li>Open <b>Website &gt; Reporting &gt; 404 errors</b>. The addresses with the most hits are at the top.</li>
+                <li>Check the suggestion or type the right address in <b>Redirect to</b>, then click <b>Redirect</b>.</li>
+            </ol>
+            <div class="oe_demo oe_picture oe_screenshot">
+                <img src="screenshot_settings.png" alt="The 404 monitor settings"/>
+            </div>
+            <p>
+                Works on any Odoo website; the shop and blog are optional. Each website in a multi-website setup has its own
+                list. Only the address, the hit count, the dates and the last referring page are stored: no IP addresses
+                and no visitor details. Logging uses its own database connection and never changes or slows down the 404 page
+                visitors see.
+            </p>
+            <p>Free, LGPL-3. Questions and ideas: <a href="https://github.com/thisismairaj/odoo-apps/issues">GitHub issues</a>.</p>
+        </div>
+    </div>
+</section>
