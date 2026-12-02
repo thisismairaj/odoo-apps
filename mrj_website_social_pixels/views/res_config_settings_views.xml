@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.mrj.social.pixels</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="website_sale.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <block id="website_payment_block" position="inside">
+                <setting id="mrj_social_pixels_setting" string="Snapchat and TikTok pixels"
+                         help="Send page views and shop events (product view, add to cart, purchase) to your Snap and TikTok ads accounts. Leave a field empty to turn that pixel off.">
+                    <div class="row mt-2">
+                        <label for="mrj_snap_pixel_id" class="col-lg-4 o_light_label"/>
+                        <field name="mrj_snap_pixel_id" class="col-lg-8" placeholder="Snap Pixel ID"/>
+                    </div>
+                    <div class="row mt-1">
+                        <label for="mrj_tiktok_pixel_id" class="col-lg-4 o_light_label"/>
+                        <field name="mrj_tiktok_pixel_id" class="col-lg-8" placeholder="TikTok Pixel ID"/>
+                    </div>
+                    <div class="text-muted small mt-1">
+                        Applies to the website selected at the top of this page. You are responsible for any cookie consent your visitors' countries require.
+                    </div>
+                </setting>
+            </block>
+        </field>
+    </record>
+</odoo>

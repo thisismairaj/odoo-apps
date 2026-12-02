@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The pixel IDs travel as data attributes; the frontend script loads the pixels. Nothing loads in the editor. -->
+    <template id="layout_social_pixels" inherit_id="website.layout" name="Snapchat and TikTok pixel IDs">
+        <xpath expr="//head" position="inside">
+            <t t-if="not editable and (website.mrj_snap_pixel_id or website.mrj_tiktok_pixel_id)">
+                <meta name="mrj-social-pixels"
+                      t-att-data-snap="(website.mrj_snap_pixel_id or '').strip()"
+                      t-att-data-tiktok="(website.mrj_tiktok_pixel_id or '').strip()"/>
+            </t>
+        </xpath>
+    </template>
+
+</odoo>

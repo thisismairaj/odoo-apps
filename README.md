@@ -9,5 +9,6 @@ Small Odoo modules, one folder per module. The branch name is the Odoo version (
 | `mrj_website_sales_proof` | Honest Sales Popup: a small social proof card for the eCommerce shop that shows only real recent orders, real views today and your own trust messages. |
 | `mrj_web_dark_mode` | Dark Mode for Community: a dark backend theme for Odoo Community, switched on per user from the user menu. |
 | `mrj_crm_meta_leads` | Facebook and Instagram Lead Ads to CRM: imports leads from Meta instant forms into Odoo CRM every 15 minutes or by webhook, with campaign, ad set and ad, per-form team and tags, and no duplicates. |
+| `mrj_website_social_pixels` | Snapchat and TikTok Pixel with eCommerce Events: free Snap Pixel and TikTok Pixel with page views, product views, add to cart and purchases. Works without Google Analytics. |
 
 License: LGPL-3.
