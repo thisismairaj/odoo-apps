@@ -1,0 +1,90 @@
+// Icons (256x256) and store banners (1120x560) for the mrj_* Odoo apps, one shared style.
+// node app-art.js <outDir> [--install]   (--install also writes into the three odoo-apps branch folders)
+const { chromium } = require('playwright-core');
+const fs = require('fs');
+const path = require('path');
+
+const G = {
+  moon: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+  calendar: '<rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M9 15.5l2 2 4-4"/>',
+  funnel: '<path d="M3 4.5h18l-7 8v5.5l-4 2v-7.5z"/>',
+  askai: '<path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3.5 20.5l1.4-4.6A8.5 8.5 0 1 1 21 11.5z"/><path d="M12.2 7.2l1 2.4 2.4 1-2.4 1-1 2.4-1-2.4-2.4-1 2.4-1z" fill="currentColor" stroke="none"/>',
+  bag: '<path d="M5 8h14l-1.2 12.5H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/><path d="M9.3 14.2l2 2 3.6-3.6"/>',
+  target: '<circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="3.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/><path d="M12 1.8v3M12 19.2v3M1.8 12h3M19.2 12h3"/>',
+  whatsapp: '<path d="M20.5 11.5a8.5 8.5 0 0 1-12.4 7.6L3.5 20.5l1.4-4.4A8.5 8.5 0 1 1 20.5 11.5z"/><path d="M8.6 8.4c.1 3.5 3.3 6.8 6.9 7l1.2-1.7-2.2-1.2-1 .9a4.6 4.6 0 0 1-2.4-2.4l.9-1-1.2-2.2z" fill="currentColor" stroke="none"/>',
+  qr: '<rect x="3" y="3" width="7" height="7" rx="1.2"/><rect x="14" y="3" width="7" height="7" rx="1.2"/><rect x="3" y="14" width="7" height="7" rx="1.2"/><path d="M14 14h3v3M20.5 14v.01M14 20.5h3M20.5 18v2.5"/>',
+  findreplace: '<circle cx="10" cy="10" r="6.5"/><path d="M15 15l5.5 5.5"/><path d="M7 8.6h5.2l-1.6-1.6M13 11.4H7.8l1.6 1.6"/>',
+};
+
+const APPS = [
+  { slug: 'mrj_web_dark_mode', title: 'Dark Mode', sub: 'A dark backend for Odoo Community, switched on per user from the user menu', c1: '#1f2937', c2: '#4b5563', glyph: 'moon' },
+  { slug: 'mrj_calendly_sync', title: 'Calendly to Calendar', sub: 'Every Calendly booking lands in your Odoo Calendar, with the invitee as a contact', c1: '#1d4ed8', c2: '#3b82f6', glyph: 'calendar' },
+  { slug: 'mrj_crm_meta_leads', title: 'Facebook & Instagram Leads to CRM', sub: 'Lead form entries land in Odoo CRM with the campaign, ad set and ad', c1: '#1e40af', c2: '#7c3aed', glyph: 'funnel' },
+  { slug: 'mrj_website_ask_ai', title: 'Ask AI About This Product', sub: 'Shoppers open ChatGPT, Perplexity, Claude or Gemini with your product and a buying question', c1: '#6d28d9', c2: '#a855f7', glyph: 'askai' },
+  { slug: 'mrj_website_sales_proof', title: 'Honest Sales Popup', sub: 'Shows real recent orders on your shop. Never fake ones', c1: '#c2410c', c2: '#f97316', glyph: 'bag' },
+  { slug: 'mrj_website_social_pixels', title: 'Snapchat & TikTok Pixels', sub: "Your Odoo shop's eCommerce events, sent to both ad platforms", c1: '#be185d', c2: '#ec4899', glyph: 'target' },
+  { slug: 'mrj_website_whatsapp_button', title: 'WhatsApp Chat Button', sub: 'A floating chat button with a pre-filled message and a click count per page', c1: '#15803d', c2: '#22c55e', glyph: 'whatsapp' },
+  { slug: 'mrj_maintenance_qr', title: 'Equipment QR Codes', sub: 'Scan the sticker, report a breakdown with a photo. No login needed', c1: '#0f766e', c2: '#14b8a6', glyph: 'qr' },
+  { slug: 'mrj_website_find_replace', title: 'Website Find & Replace', sub: 'Change text on every page, menu, post and product at once. Preview and undo', c1: '#5b3553', c2: '#8f5a84', glyph: 'findreplace' },
+];
+
+const svg = (name, color, size, sw = 2) =>
+  `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" style="color:${color}">${G[name]}</svg>`;
+
+const icon = (a) => `<html><body style="margin:0;background:transparent">
+<div style="width:256px;height:256px;border-radius:52px;background:linear-gradient(135deg,${a.c1},${a.c2});display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden">
+  <div style="position:absolute;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.07);left:-150px;top:-170px"></div>
+  ${svg(a.glyph, '#ffffff', 150, 1.9)}
+</div></body></html>`;
+
+const banner = (a) => `<html><head><style>
+  body{margin:0;font-family:"Segoe UI",system-ui,sans-serif}
+  .b{width:1120px;height:560px;position:relative;overflow:hidden;background:linear-gradient(125deg,${a.c1} 0%,${a.c2} 100%);color:#fff}
+  .ring{position:absolute;border-radius:50%;border:2px solid rgba(255,255,255,.10)}
+  .tag{display:inline-block;font-size:20px;font-weight:700;letter-spacing:2px;background:rgba(255,255,255,.16);padding:8px 16px;border-radius:999px}
+  h1{font-size:${a.title.length > 24 ? 58 : 68}px;line-height:1.08;margin:26px 0 20px;font-weight:800;letter-spacing:-1px}
+  p{font-size:27px;line-height:1.35;margin:0;opacity:.92;max-width:560px}
+  .pills{position:absolute;left:72px;bottom:58px;display:flex;gap:12px}
+  .pill{font-size:20px;font-weight:600;padding:9px 18px;border-radius:999px;background:#fff;color:${a.c1}}
+  .pill.o{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.55)}
+  .tile{position:absolute;right:86px;top:50%;transform:translateY(-50%);width:300px;height:300px;border-radius:64px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 30px 60px rgba(0,0,0,.25)}
+</style></head><body><div class="b">
+  <div class="ring" style="width:620px;height:620px;right:-150px;top:-30px"></div>
+  <div class="ring" style="width:440px;height:440px;right:-60px;top:60px"></div>
+  <div style="position:absolute;left:72px;top:64px;width:640px">
+    <span class="tag">FREE ODOO APP</span>
+    <h1>${a.title}</h1>
+    <p>${a.sub}</p>
+  </div>
+  <div class="pills"><span class="pill">Odoo 18 · 19 · 20</span><span class="pill o">Free, LGPL-3</span></div>
+  <div class="tile">${svg(a.glyph, a.c1, 190, 1.8)}</div>
+</div></body></html>`;
+
+(async () => {
+  const out = process.argv[2];
+  const install = process.argv.includes('--install');
+  fs.mkdirSync(out, { recursive: true });
+  const b = await chromium.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', headless: true });
+  const ip = await b.newPage({ viewport: { width: 256, height: 256 } });
+  const bp = await b.newPage({ viewport: { width: 1120, height: 560 } });
+  for (const a of APPS) {
+    await ip.setContent(icon(a)); await ip.screenshot({ path: path.join(out, a.slug + '_icon.png'), omitBackground: true });
+    await bp.setContent(banner(a)); await bp.screenshot({ path: path.join(out, a.slug + '_banner.png') });
+    if (install) {
+      for (const repo of ['odoo-apps', 'odoo-apps-19', 'odoo-apps-18']) {
+        const d = `D:/personal/projects/${repo}/${a.slug}/static/description/`;
+        if (!fs.existsSync(d)) continue;
+        fs.copyFileSync(path.join(out, a.slug + '_icon.png'), d + 'icon.png');
+        fs.copyFileSync(path.join(out, a.slug + '_banner.png'), d + 'banner.png');
+      }
+    }
+  }
+  // contact sheet: banners at store-card size, icons in a row
+  const sheet = await b.newPage({ viewport: { width: 1260, height: 760 } });
+  const img = f => 'data:image/png;base64,' + fs.readFileSync(path.join(out, f)).toString('base64');
+  await sheet.setContent(`<body style="margin:20px;background:#f4f4f6;font-family:Segoe UI">
+    <div style="display:grid;grid-template-columns:repeat(4,298px);gap:14px">${APPS.map(a => `<img src="${img(a.slug + '_banner.png')}" style="width:298px;border-radius:4px">`).join('')}</div>
+    <div style="display:flex;gap:14px;margin-top:20px">${APPS.map(a => `<img src="${img(a.slug + '_icon.png')}" style="width:96px">`).join('')}</div></body>`);
+  await sheet.screenshot({ path: path.join(out, 'sheet.png') });
+  await b.close();
+})().catch(e => { console.error('ERR', e.message); process.exit(1); });

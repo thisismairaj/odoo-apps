@@ -2,7 +2,7 @@
     "name": "Calendly Bookings to Calendar",
     "summary": "Bring your Calendly bookings into the Odoo Calendar: invitees as contacts, meeting link, "
     "their answers, and cancellations. Works with Calendly's free plan (no webhooks needed).",
-    "version": "20.0.1.0.2",
+    "version": "20.0.1.0.3",
     "category": "Productivity/Calendar",
     "author": "Softstribe Ventures",
     "website": "https://softstribe.com",
@@ -14,7 +14,7 @@
         "views/res_config_settings_views.xml",
         "views/calendar_event_views.xml",
     ],
-    "images": ["static/description/main_screenshot.png"],
+    "images": ["static/description/banner.png"],
     "installable": True,
     "application": False,
 }
