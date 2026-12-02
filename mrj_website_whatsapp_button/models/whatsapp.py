@@ -9,7 +9,8 @@ def current_website(env):
     website = getattr(env, "website", None)
     if website is None:
         website = env["website"].get_current_website()
-    return website
+    # In the backend of Odoo 20 env.website can be empty: fall back to the first website.
+    return website or env["website"].search([], order="sequence, id", limit=1)
 
 
 def clear_page_cache(env):
