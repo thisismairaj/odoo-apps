@@ -1,0 +1,12 @@
+.mrj-wa { position: fixed; bottom: 20px; z-index: 1040; display: flex; flex-direction: column; gap: 10px; }
+.mrj-wa-right { right: 20px; align-items: flex-end; }
+.mrj-wa-left { left: 20px; align-items: flex-start; }
+.mrj-wa-btn { display: inline-flex; align-items: center; gap: 8px; border: 0; border-radius: 999px; padding: 14px;
+    background: #25d366; color: #fff; box-shadow: 0 4px 14px rgba(0, 0, 0, .2); cursor: pointer; font-weight: 600; }
+.mrj-wa-btn:hover { background: #1ebe5b; }
+.mrj-wa-label { padding-right: 6px; }
+.mrj-wa-menu { background: #fff; color: #222; border-radius: 12px; box-shadow: 0 6px 24px rgba(0, 0, 0, .18); padding: 8px; min-width: 220px; }
+.mrj-wa-menu-title { font-size: 13px; color: #666; padding: 4px 8px 8px; }
+.mrj-wa-agent { display: block; width: 100%; text-align: left; border: 0; background: none; padding: 8px; border-radius: 8px; color: #222; }
+.mrj-wa-agent:hover { background: #f0f2f5; }
+@media print { .mrj-wa { display: none; } }
