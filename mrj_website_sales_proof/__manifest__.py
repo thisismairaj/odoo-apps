@@ -2,7 +2,7 @@
     "name": "Honest Sales Popup: Real Recent Orders",
     "summary": "A small social proof popup for your eCommerce shop that only shows the truth: real recent orders, "
     "real product views today and your own trust messages. No fake orders, ever.",
-    "version": "19.0.1.0.1",
+    "version": "19.0.1.0.2",
     "category": "Website/eCommerce",
     "author": "Softstribe Ventures",
     "website": "https://softstribe.com",
@@ -21,7 +21,7 @@
             "mrj_website_sales_proof/static/src/js/sales_proof.js",
         ],
     },
-    "images": ["static/description/main_screenshot.png"],
+    "images": ["static/description/banner.png"],
     "installable": True,
     "application": False,
 }
