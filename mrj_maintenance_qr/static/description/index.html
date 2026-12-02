@@ -1,0 +1,70 @@
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <div class="oe_span12">
+            <h2 class="oe_slogan">Equipment QR Codes: Scan to Report a Problem</h2>
+            <h3 class="oe_slogan">A free QR label for every machine. Anyone scans it with a phone and reports a breakdown, no Odoo login needed</h3>
+        </div>
+        <div class="oe_span12">
+            <div class="oe_demo oe_picture oe_screenshot">
+                <img src="main_screenshot.png" alt="A QR label, the phone page where a problem is reported, and the maintenance request it creates"/>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container oe_dark">
+    <div class="oe_row oe_spaced">
+        <div class="oe_span12">
+            <h2 class="oe_slogan">What it does</h2>
+        </div>
+        <div class="oe_span12">
+            <ul>
+                <li><b>A QR code for every machine.</b> Each piece of equipment gets its own code, on a new QR code tab of the
+                    equipment form. Existing equipment gets one when you install the app.</li>
+                <li><b>Print labels.</b> Print one label from the form, or select many machines in the list and use
+                    Print &gt; QR code labels for an A4 sheet, three labels per row with the name and serial number.</li>
+                <li><b>Scan to see the machine.</b> The phone page shows the machine name, category, model, serial number and
+                    the team that looks after it.</li>
+                <li><b>Report a problem in seconds.</b> Operators, cleaners or visitors say what is wrong, add a photo from the
+                    camera, and optionally their name and phone. No Odoo user or login is needed.</li>
+                <li><b>A real maintenance request.</b> Each report becomes a corrective maintenance request for that machine and
+                    its team, with the photo attached and the reporter shown on the request. Filter them with
+                    "Reported by QR scan".</li>
+                <li><b>Fewer duplicates.</b> The page lists problems already reported and still open, so people see that the
+                    team is on it.</li>
+            </ul>
+            <div class="oe_demo oe_picture oe_screenshot">
+                <img src="screenshot_request.png" alt="A maintenance request created from a QR scan, with the reporter's name"/>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <div class="oe_span12">
+            <h2 class="oe_slogan">Setup</h2>
+        </div>
+        <div class="oe_span12">
+            <ol>
+                <li>Install the app (it needs only the Maintenance app).</li>
+                <li>Open <b>Maintenance &gt; Equipment</b>, pick a machine and open the <b>QR code</b> tab.</li>
+                <li>Click <b>Print label</b> and stick it on the machine.</li>
+            </ol>
+            <div class="oe_demo oe_picture oe_screenshot">
+                <img src="screenshot_form.png" alt="The QR code tab on an equipment form"/>
+            </div>
+            <div class="oe_demo oe_picture oe_screenshot">
+                <img src="screenshot_labels.png" alt="A sheet of QR labels"/>
+            </div>
+            <p>
+                <b>Safe by design.</b> Each code is a random key, so the page can only be reached from the label, and it is
+                hidden from search engines. The page shows only the machine details listed above. Turn off "Accept problem
+                reports" on a machine to show its details only. If a label is lost or copied, click <b>New code</b>: the old
+                label stops working at once. Reports are limited to 10 per machine per hour, photos to images up to 10 MB, and a
+                hidden field stops simple spam bots.
+            </p>
+            <p>Free, LGPL-3. Questions and ideas: <a href="https://github.com/thisismairaj/odoo-apps/issues">GitHub issues</a>.</p>
+        </div>
+    </div>
+</section>
