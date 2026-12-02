@@ -2,7 +2,7 @@
     "name": "Dark Mode for Community",
     "summary": "A dark theme for the Odoo Community backend, switched on per user from the user menu. "
     "No configuration, no external files.",
-    "version": "20.0.1.0.2",
+    "version": "20.0.1.0.3",
     "category": "Productivity",
     "author": "Softstribe Ventures",
     "website": "https://softstribe.com",
@@ -17,7 +17,7 @@
             "mrj_web_dark_mode/static/src/scss/dark_overrides.dark.scss",
         ],
     },
-    "images": ["static/description/banner.png"],
+    "images": ["static/description/banner.gif"],
     "installable": True,
     "application": False,
 }

@@ -37,7 +37,7 @@ const icon = (a) => `<html><body style="margin:0;background:transparent">
   ${svg(a.glyph, '#ffffff', 150, 1.9)}
 </div></body></html>`;
 
-const banner = (a) => `<html><head><style>
+const banner = (a, tile, css = '') => `<html><head><style>
   body{margin:0;font-family:"Segoe UI",system-ui,sans-serif}
   .b{width:1120px;height:560px;position:relative;overflow:hidden;background:linear-gradient(125deg,${a.c1} 0%,${a.c2} 100%);color:#fff}
   .ring{position:absolute;border-radius:50%;border:2px solid rgba(255,255,255,.10)}
@@ -48,7 +48,7 @@ const banner = (a) => `<html><head><style>
   .pill{font-size:20px;font-weight:600;padding:9px 18px;border-radius:999px;background:#fff;color:${a.c1}}
   .pill.o{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.55)}
   .tile{position:absolute;right:86px;top:50%;transform:translateY(-50%);width:300px;height:300px;border-radius:64px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 30px 60px rgba(0,0,0,.25)}
-</style></head><body><div class="b">
+${css}</style></head><body><div class="b">
   <div class="ring" style="width:620px;height:620px;right:-150px;top:-30px"></div>
   <div class="ring" style="width:440px;height:440px;right:-60px;top:60px"></div>
   <div style="position:absolute;left:72px;top:64px;width:640px">
@@ -57,10 +57,12 @@ const banner = (a) => `<html><head><style>
     <p>${a.sub}</p>
   </div>
   <div class="pills"><span class="pill">Odoo 18 · 19 · 20</span><span class="pill o">Free, LGPL-3</span></div>
-  <div class="tile">${svg(a.glyph, a.c1, 190, 1.8)}</div>
+  ${tile || `<div class="tile">${svg(a.glyph, a.c1, 190, 1.8)}</div>`}
 </div></body></html>`;
 
-(async () => {
+module.exports = { APPS, banner, svg };
+
+if (require.main === module) (async () => {
   const out = process.argv[2];
   const install = process.argv.includes('--install');
   fs.mkdirSync(out, { recursive: true });
