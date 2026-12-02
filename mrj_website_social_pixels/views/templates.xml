@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The pixel IDs travel as data attributes; the frontend script loads the pixels. Nothing loads in the editor. -->
+    <template id="layout_social_pixels" inherit_id="website.layout" name="Snapchat and TikTok pixel IDs">
+        <xpath expr="//head" position="inside">
+            <t t-if="not editable and (website.mrj_snap_pixel_id or website.mrj_tiktok_pixel_id)">
+                <meta name="mrj-social-pixels"
+                      t-att-data-snap="(website.mrj_snap_pixel_id or '').strip()"
+                      t-att-data-tiktok="(website.mrj_tiktok_pixel_id or '').strip()"/>
+            </t>
+        </xpath>
+    </template>
+
+    <!-- Odoo fills these tracking values only when Google Analytics is set; fill them for the pixels as well. -->
+    <template id="cart_social_pixels" inherit_id="website_sale.cart" name="Pixels: cart tracking info">
+        <xpath expr="//div[@id='cart_tracking_info']" position="before">
+            <t t-if="not cart_tracking_info and website_sale_order and website._mrj_pixels_need_tracking_data()"
+               t-set="cart_tracking_info" t-value="website_sale_order._get_order_tracking_info()"/>
+        </xpath>
+    </template>
+
+    <template id="payment_social_pixels" inherit_id="website_sale.payment" name="Pixels: payment tracking info">
+        <xpath expr="//div[@id='payment_tracking_info']" position="before">
+            <t t-if="not payment_tracking_info and order and website._mrj_pixels_need_tracking_data()"
+               t-set="payment_tracking_info" t-value="order._get_order_tracking_info()"/>
+        </xpath>
+    </template>
+
+    <template id="confirmation_social_pixels" inherit_id="website_sale.payment_confirmation_status"
+              name="Pixels: purchase tracking info">
+        <xpath expr="//div[@name='order_confirmation']" position="before">
+            <t t-if="not order_tracking_info and order and website._mrj_pixels_need_tracking_data()"
+               t-set="order_tracking_info" t-value="order._get_purchase_tracking_info()"/>
+        </xpath>
+    </template>
+</odoo>

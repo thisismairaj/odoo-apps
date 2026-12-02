@@ -1,0 +1,83 @@
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <div class="oe_span12">
+            <h2 class="oe_slogan">Snapchat and TikTok Pixel with eCommerce Events</h2>
+            <h3 class="oe_slogan">Free Snap Pixel and TikTok Pixel for your Odoo website and shop, with real shop events</h3>
+        </div>
+        <div class="oe_span12">
+            <div class="oe_demo oe_picture oe_screenshot">
+                <img src="main_screenshot.png" alt="A product page after Add to cart, with the Snap and TikTok events it sent"/>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container oe_dark">
+    <div class="oe_row oe_spaced">
+        <div class="oe_span12">
+            <h2 class="oe_slogan">What it sends</h2>
+        </div>
+        <div class="oe_span12">
+            <p class="oe_mt32">
+                Paste your pixel IDs in Website settings and your ads accounts start receiving the steps of every visit.
+                The events come from the same data Odoo already prepares for Google Analytics, so prices, quantities,
+                currencies and order numbers match your orders.
+            </p>
+            <ul>
+                <li><b>Every page:</b> Snap PAGE_VIEW and TikTok page view.</li>
+                <li><b>Product view</b> (when a visitor picks a variant): Snap VIEW_CONTENT, TikTok ViewContent.</li>
+                <li><b>Add to cart</b>, from the product page or the cart: Snap ADD_CART, TikTok AddToCart.</li>
+                <li><b>Checkout started:</b> Snap START_CHECKOUT, TikTok InitiateCheckout.</li>
+                <li><b>Pay button clicked:</b> Snap ADD_BILLING, TikTok AddPaymentInfo.</li>
+                <li><b>Order confirmed:</b> Snap PURCHASE and TikTok CompletePayment, with the order total, currency,
+                    item IDs and the order reference.</li>
+            </ul>
+            <p>
+                You do not need Google Analytics. If it is set, it keeps working exactly as before and both pixels read the
+                same events.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <div class="oe_span12">
+            <h2 class="oe_slogan">Setup in one minute</h2>
+        </div>
+        <div class="oe_span12">
+            <ol>
+                <li>Install the app.</li>
+                <li>Go to <b>Website &gt; Configuration &gt; Settings</b>, find <b>Snapchat and TikTok pixels</b>.</li>
+                <li>Paste your Snap Pixel ID (Snapchat Ads Manager &gt; Events Manager) and/or your TikTok Pixel ID
+                    (TikTok Ads Manager &gt; Assets &gt; Events). Leave a field empty to turn that pixel off.</li>
+                <li>Save. Open your shop and check the events in each platform's pixel helper or test tool.</li>
+            </ol>
+            <div class="oe_demo oe_picture oe_screenshot">
+                <img src="screenshot_settings.png" alt="The Snapchat and TikTok pixels block in Website settings"/>
+            </div>
+            <p>
+                Each website in a multi-website setup has its own pixel IDs. Nothing is loaded while you edit the site.
+                Pixel IDs are checked (letters, digits and dashes only) before they are saved. To check events yourself,
+                type <code>mrjSocialPixelEvents</code> in your browser console on the shop.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container oe_dark">
+    <div class="oe_row oe_spaced">
+        <div class="oe_span12">
+            <h2 class="oe_slogan">Good to know</h2>
+        </div>
+        <div class="oe_span12">
+            <ul>
+                <li>Browser pixels only: events are sent from the visitor's browser, like the official pixel snippets.
+                    There is no server-side Conversions API in this app.</li>
+                <li>You are responsible for any cookie consent your visitors' countries require.</li>
+                <li>Free, LGPL-3, no account or API key from us. Questions and ideas:
+                    <a href="https://github.com/thisismairaj/odoo-apps/issues">GitHub issues</a>.</li>
+            </ul>
+        </div>
+    </div>
+</section>
