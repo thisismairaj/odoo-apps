@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="find_replace_wizard_view_form" model="ir.ui.view">
+        <field name="name">mrj.find.replace.wizard.form</field>
+        <field name="model">mrj.find.replace.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Find and replace">
+                <field name="state" invisible="1"/>
+                <field name="has_blog" invisible="1"/>
+                <field name="has_products" invisible="1"/>
+                <group>
+                    <group>
+                        <field name="find" readonly="state != 'edit'" placeholder="e.g. +92 300 1234567"/>
+                        <field name="replace" readonly="state != 'edit'" placeholder="e.g. +92 311 7654321"/>
+                        <field name="website_id" readonly="state != 'edit'" groups="website.group_multi_website" options="{'no_create': True}"/>
+                    </group>
+                    <group invisible="state != 'edit'">
+                        <field name="match_case"/>
+                        <field name="whole_word"/>
+                    </group>
+                </group>
+                <group string="Look in" invisible="state != 'edit'">
+                    <group>
+                        <field name="scope_pages"/>
+                        <field name="scope_menus"/>
+                    </group>
+                    <group>
+                        <field name="scope_blog" invisible="not has_blog"/>
+                        <field name="scope_products" invisible="not has_products"/>
+                    </group>
+                </group>
+                <div invisible="state != 'edit'" class="text-muted small">
+                    Only visible text and link, image, alt and title values are changed, never the page code itself.
+                    Nothing changes until you check the preview and click Replace. Every replace can be undone from the history.
+                </div>
+                <div invisible="state != 'preview'">
+                    <div invisible="line_ids" class="alert alert-info" role="status">No matches. Go back to change the search.</div>
+                    <div invisible="not line_ids" class="mb-2">
+                        <strong><field name="match_count" class="d-inline"/> replacement(s)</strong> in the ticked places below.
+                        Untick any place you want to leave as it is.
+                    </div>
+                    <field name="line_ids" nolabel="1" invisible="not line_ids">
+                        <list editable="bottom" create="0" delete="0">
+                            <field name="selected" widget="boolean_toggle"/>
+                            <field name="label"/>
+                            <field name="count"/>
+                            <field name="before"/>
+                            <field name="after"/>
+                        </list>
+                    </field>
+                </div>
+                <footer>
+                    <button name="action_preview" type="object" string="Preview" class="btn-primary" invisible="state != 'edit'"/>
+                    <button name="action_replace" type="object" string="Replace" class="btn-primary" invisible="state != 'preview' or not line_ids"
+                            confirm="Replace the text in the ticked places? You can undo it later from the history."/>
+                    <button name="action_back" type="object" string="Back" class="btn-secondary" invisible="state != 'preview'"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="find_replace_wizard_action" model="ir.actions.act_window">
+        <field name="name">Find and replace</field>
+        <field name="res_model">mrj.find.replace.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="find_replace_log_view_list" model="ir.ui.view">
+        <field name="name">mrj.find.replace.log.list</field>
+        <field name="model">mrj.find.replace.log</field>
+        <field name="arch" type="xml">
+            <list create="0">
+                <field name="create_date" string="Date"/>
+                <field name="find"/>
+                <field name="replace"/>
+                <field name="change_count"/>
+                <field name="match_count"/>
+                <field name="user_id"/>
+                <field name="website_id" groups="website.group_multi_website"/>
+                <field name="undone"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="find_replace_log_view_form" model="ir.ui.view">
+        <field name="name">mrj.find.replace.log.form</field>
+        <field name="model">mrj.find.replace.log</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0">
+                <header>
+                    <button name="action_undo" type="object" string="Undo" invisible="undone"
+                            confirm="Put the old text back in every place below? Places edited since then are skipped."/>
+                </header>
+                <sheet>
+                    <div class="alert alert-success" role="status" invisible="undone">
+                        Done. <field name="match_count" class="d-inline"/> replacement(s) in <field name="change_count" class="d-inline"/> place(s).
+                    </div>
+                    <div class="alert alert-warning" role="status" invisible="not undone">This replace was undone.</div>
+                    <group>
+                        <group>
+                            <field name="find"/>
+                            <field name="replace"/>
+                        </group>
+                        <group>
+                            <field name="create_date" string="Date"/>
+                            <field name="user_id"/>
+                            <field name="website_id" groups="website.group_multi_website"/>
+                            <field name="undone" invisible="1"/>
+                        </group>
+                    </group>
+                    <field name="change_ids">
+                        <list>
+                            <field name="label"/>
+                            <field name="count"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="find_replace_log_action" model="ir.actions.act_window">
+        <field name="name">Find and replace history</field>
+        <field name="res_model">mrj.find.replace.log</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No replacements yet</p>
+            <p>Use Website &gt; Configuration &gt; Find and replace. Every replace is listed here and can be undone.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_mrj_find_replace" name="Find and replace" action="find_replace_wizard_action"
+              parent="website.menu_website_global_configuration" sequence="70"/>
+    <menuitem id="menu_mrj_find_replace_log" name="Find and replace history" action="find_replace_log_action"
+              parent="website.menu_website_global_configuration" sequence="71"/>
+</odoo>
