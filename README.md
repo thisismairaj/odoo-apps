@@ -11,5 +11,6 @@ Small Odoo modules, one folder per module. The branch name is the Odoo version (
 | `mrj_crm_meta_leads` | Facebook and Instagram Lead Ads to CRM: imports leads from Meta instant forms into Odoo CRM every 15 minutes or by webhook, with campaign, ad set and ad, per-form team and tags, and no duplicates. |
 | `mrj_website_social_pixels` | Snapchat and TikTok Pixel with eCommerce Events: free Snap Pixel and TikTok Pixel with page views, product views, add to cart, checkout, payment info and purchases. Works without Google Analytics. |
 | `mrj_website_whatsapp_button` | WhatsApp Chat Button: a floating WhatsApp button for the website with one or more numbers, a pre-filled message (with the product on shop pages) and a click count per page. |
+| `mrj_maintenance_qr` | Equipment QR Codes: Scan to Report a Problem: a QR label for every Maintenance machine; anyone scans it and reports a breakdown with a photo, without an Odoo login, and Odoo creates the maintenance request. |
 
 License: LGPL-3.

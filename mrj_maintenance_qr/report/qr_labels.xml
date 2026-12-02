@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="paperformat_qr_labels" model="report.paperformat">
+        <field name="name">Equipment QR labels (A4)</field>
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">10</field>
+        <field name="margin_bottom">10</field>
+        <field name="margin_left">8</field>
+        <field name="margin_right">8</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">0</field>
+        <field name="dpi">96</field>
+    </record>
+
+    <record id="action_report_qr_labels" model="ir.actions.report">
+        <field name="name">QR code labels</field>
+        <field name="model">maintenance.equipment</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">mrj_maintenance_qr.report_qr_labels</field>
+        <field name="print_report_name">'QR labels'</field>
+        <field name="paperformat_id" ref="paperformat_qr_labels"/>
+        <field name="binding_model_id" ref="maintenance.model_maintenance_equipment"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_qr_labels">
+        <t t-call="web.html_container">
+            <div class="article">
+                <div class="page">
+                    <table style="width:100%; border-collapse:separate; border-spacing:3mm; table-layout:fixed;">
+                        <tr t-foreach="rows" t-as="row" style="page-break-inside:avoid;">
+                            <td t-foreach="row" t-as="label"
+                                style="width:33%; border:1px dashed #9a9a9a; border-radius:3mm; padding:3mm 2mm; text-align:center; vertical-align:top;">
+                                <img t-att-src="label['qr']" style="width:40mm; height:40mm;"/>
+                                <div style="font-size:12pt; font-weight:bold; margin-top:1mm;" t-out="label['machine'].name"/>
+                                <div t-if="label['machine'].serial_no" style="font-size:8pt; color:#555;">
+                                    S/N <t t-out="label['machine'].serial_no"/>
+                                </div>
+                                <div style="font-size:9pt; margin-top:1mm;">Problem? Scan to report it</div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>
