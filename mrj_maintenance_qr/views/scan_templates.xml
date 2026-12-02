@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="scan_layout" name="Equipment QR: page layout">&lt;!DOCTYPE html&gt;
+        <html t-att-lang="(lang or 'en_US').replace('_', '-')">
+            <head>
+                <meta charset="utf-8"/>
+                <meta name="viewport" content="width=device-width, initial-scale=1"/>
+                <meta name="robots" content="noindex, nofollow"/>
+                <title><t t-out="page_title"/></title>
+                <link rel="stylesheet" href="/mrj_maintenance_qr/static/src/css/scan.css"/>
+            </head>
+            <body>
+                <main class="mrj-qr">
+                    <t t-out="0"/>
+                </main>
+            </body>
+        </html>
+    </template>
+
+    <template id="scan_page" name="Equipment QR: scan page">
+        <t t-call="mrj_maintenance_qr.scan_layout">
+            <p class="mrj-qr-company" t-out="machine.company_id.name"/>
+            <h1 t-out="machine.name"/>
+            <dl class="mrj-qr-facts">
+                <t t-if="machine.category_id"><dt>Category</dt><dd t-out="machine.category_id.name"/></t>
+                <t t-if="machine.model"><dt>Model</dt><dd t-out="machine.model"/></t>
+                <t t-if="machine.serial_no"><dt>Serial number</dt><dd t-out="machine.serial_no"/></t>
+                <t t-if="'location' in machine._fields and machine.location"><dt>Location</dt><dd t-out="machine.location"/></t>
+                <t t-if="machine.maintenance_team_id"><dt>Looked after by</dt><dd t-out="machine.maintenance_team_id.name"/></t>
+            </dl>
+            <a t-if="backend_url" class="mrj-qr-backend" t-att-href="backend_url">Open in Odoo</a>
+
+            <div t-if="sent" class="mrj-qr-ok" role="status">
+                <strong>Thank you, your report was sent.</strong>
+                The maintenance team now has it. You can close this page.
+            </div>
+
+            <div t-if="open_reports" class="mrj-qr-open">
+                <strong>Already reported and being looked at:</strong>
+                <ul><li t-foreach="open_reports" t-as="rep" t-out="rep"/></ul>
+                <span>If your problem is one of these, there is no need to report it again.</span>
+            </div>
+
+            <t t-if="machine.mrj_qr_accept_reports and not sent">
+                <h2>Report a problem</h2>
+                <div t-if="error" class="mrj-qr-error" role="alert" t-out="error"/>
+                <form method="post" enctype="multipart/form-data" t-att-action="'/equipment/%s' % machine.mrj_qr_token">
+                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                    <label for="problem">What is wrong? <span class="req">*</span></label>
+                    <textarea id="problem" name="problem" rows="4" required="required" maxlength="2000"
+                              placeholder="For example: loud noise when starting, oil leaking on the left side" t-out="values.get('problem', '')"/>
+                    <label for="photo">Photo (optional)</label>
+                    <input id="photo" name="photo" type="file" accept="image/*" capture="environment"/>
+                    <label for="reporter_name">Your name (optional)</label>
+                    <input id="reporter_name" name="reporter_name" type="text" maxlength="100" t-att-value="values.get('reporter_name', '')"/>
+                    <label for="reporter_contact">Phone or email, if the team may contact you (optional)</label>
+                    <input id="reporter_contact" name="reporter_contact" type="text" maxlength="120" t-att-value="values.get('reporter_contact', '')"/>
+                    <div class="mrj-qr-hp" aria-hidden="true">
+                        <label for="website">Leave this empty</label>
+                        <input id="website" name="website" type="text" tabindex="-1" autocomplete="off"/>
+                    </div>
+                    <button type="submit">Send report</button>
+                </form>
+            </t>
+            <p t-if="not machine.mrj_qr_accept_reports" class="mrj-qr-note">
+                Problem reports for this machine go through the maintenance team directly.
+            </p>
+        </t>
+    </template>
+
+    <template id="scan_not_found" name="Equipment QR: unknown code">
+        <t t-call="mrj_maintenance_qr.scan_layout">
+            <h1>This QR code is not valid any more</h1>
+            <p>The label may have been replaced. Please tell the maintenance team about the problem directly.</p>
+        </t>
+    </template>
+</odoo>
