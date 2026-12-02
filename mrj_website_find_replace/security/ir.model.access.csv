@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_mrj_find_replace_wizard,find replace wizard,model_mrj_find_replace_wizard,website.group_website_designer,1,1,1,1
+access_mrj_find_replace_line,find replace line,model_mrj_find_replace_line,website.group_website_designer,1,1,1,1
+access_mrj_find_replace_log,find replace log,model_mrj_find_replace_log,website.group_website_designer,1,1,1,1
+access_mrj_find_replace_change,find replace change,model_mrj_find_replace_change,website.group_website_designer,1,1,1,1

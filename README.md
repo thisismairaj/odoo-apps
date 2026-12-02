@@ -12,5 +12,6 @@ Small Odoo modules, one folder per module. The branch name is the Odoo version (
 | `mrj_website_social_pixels` | Snapchat and TikTok Pixel with eCommerce Events: free Snap Pixel and TikTok Pixel with page views, product views, add to cart and purchases. Works without Google Analytics. |
 | `mrj_website_whatsapp_button` | WhatsApp Chat Button: a floating WhatsApp button for the website with one or more numbers, a pre-filled message (with the product on shop pages) and a click count per page. |
 | `mrj_maintenance_qr` | Equipment QR Codes: Scan to Report a Problem: a QR label for every Maintenance machine; anyone scans it and reports a breakdown with a photo, without an Odoo login, and Odoo creates the maintenance request. |
+| `mrj_website_find_replace` | Website Find and Replace: change text across pages, page titles and SEO, menus, blog posts and product descriptions, with a preview of every match first and an undo history. Never touches tags or code. |
 
 License: LGPL-3.
