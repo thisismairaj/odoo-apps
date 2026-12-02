@@ -17,6 +17,12 @@ class Website(models.Model):
     mrj_wa_position = fields.Selection([("right", "Bottom right"), ("left", "Bottom left")], "Position", default="right")
     mrj_wa_agent_ids = fields.One2many("mrj.whatsapp.agent", "website_id", "WhatsApp agents")
 
+    def write(self, vals):
+        if any(key.startswith("mrj_wa_") for key in vals):
+            from .whatsapp import clear_page_cache
+            clear_page_cache(self.env)
+        return super().write(vals)
+
     def _mrj_wa_agents_data(self):
         self.ensure_one()
         from .whatsapp import clean_phone

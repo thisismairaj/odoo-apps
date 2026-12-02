@@ -12,6 +12,15 @@ def current_website(env):
     return website
 
 
+def clear_page_cache(env):
+    """Public pages can be served from a cache; clear it so the button change shows at once."""
+    transaction = getattr(env, "transaction", None)
+    if transaction is not None and hasattr(transaction, "invalidate_ormcache"):
+        transaction.invalidate_ormcache("templates")
+    else:
+        env.registry.clear_cache("templates")
+
+
 def clean_phone(value):
     """Keep digits only: wa.me wants the full international number without +, spaces or dashes."""
     return re.sub(r"\D", "", value or "")
@@ -28,6 +37,19 @@ class WhatsappAgent(models.Model):
     sequence = fields.Integer(default=10)
     active = fields.Boolean(default=True)
     click_count = fields.Integer("Clicks", compute="_compute_click_count")
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        clear_page_cache(self.env)
+        return super().create(vals_list)
+
+    def write(self, vals):
+        clear_page_cache(self.env)
+        return super().write(vals)
+
+    def unlink(self):
+        clear_page_cache(self.env)
+        return super().unlink()
 
     @api.constrains("phone")
     def _check_phone(self):
