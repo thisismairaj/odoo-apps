@@ -1,0 +1,5 @@
+id,name,model_id,group_id/id,operation,domain
+access_mrj_find_replace_wizard,find replace wizard,mrj.find.replace.wizard,website.group_website_designer,crud,
+access_mrj_find_replace_line,find replace line,mrj.find.replace.line,website.group_website_designer,crud,
+access_mrj_find_replace_log,find replace log,mrj.find.replace.log,website.group_website_designer,crud,
+access_mrj_find_replace_change,find replace change,mrj.find.replace.change,website.group_website_designer,crud,
