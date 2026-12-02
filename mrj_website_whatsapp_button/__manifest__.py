@@ -1,8 +1,8 @@
 {
-    "name": "WhatsApp Chat Button with Click Tracking",
+    "name": "WhatsApp Chat Button",
     "summary": "Free floating WhatsApp button for your Odoo website: one or more agents, a pre-filled message "
     "(with the product name on shop pages) and a count of clicks per page, so you see which pages bring chats.",
-    "version": "20.0.1.0.0",
+    "version": "20.0.1.0.1",
     "category": "Website/Website",
     "author": "Softstribe Ventures",
     "website": "https://softstribe.com",
