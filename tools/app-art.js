@@ -13,6 +13,7 @@ const G = {
   target: '<circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="3.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/><path d="M12 1.8v3M12 19.2v3M1.8 12h3M19.2 12h3"/>',
   whatsapp: '<path d="M20.5 11.5a8.5 8.5 0 0 1-12.4 7.6L3.5 20.5l1.4-4.4A8.5 8.5 0 1 1 20.5 11.5z"/><path d="M8.6 8.4c.1 3.5 3.3 6.8 6.9 7l1.2-1.7-2.2-1.2-1 .9a4.6 4.6 0 0 1-2.4-2.4l.9-1-1.2-2.2z" fill="currentColor" stroke="none"/>',
   qr: '<rect x="3" y="3" width="7" height="7" rx="1.2"/><rect x="14" y="3" width="7" height="7" rx="1.2"/><rect x="3" y="14" width="7" height="7" rx="1.2"/><path d="M14 14h3v3M20.5 14v.01M14 20.5h3M20.5 18v2.5"/>',
+  brokenlink: '<path d="M18.8 13.4l1.7-1.7a4.2 4.2 0 0 0-6-6l-1.7 1.7"/><path d="M5.2 10.6l-1.7 1.7a4.2 4.2 0 0 0 6 6l1.7-1.7"/><path d="M8 2v3M2 8h3M16 22v-3M22 16h-3"/>',
   findreplace: '<circle cx="10" cy="10" r="6.5"/><path d="M15 15l5.5 5.5"/><path d="M7 8.6h5.2l-1.6-1.6M13 11.4H7.8l1.6 1.6"/>',
 };
 
@@ -26,6 +27,7 @@ const APPS = [
   { slug: 'mrj_website_whatsapp_button', title: 'WhatsApp Chat Button', sub: 'A floating chat button with a pre-filled message and a click count per page', c1: '#15803d', c2: '#22c55e', glyph: 'whatsapp' },
   { slug: 'mrj_maintenance_qr', title: 'Equipment QR Codes', sub: 'Scan the sticker, report a breakdown with a photo. No login needed', c1: '#0f766e', c2: '#14b8a6', glyph: 'qr' },
   { slug: 'mrj_website_find_replace', title: 'Website Find & Replace', sub: 'Change text on every page, menu, post and product at once. Preview and undo', c1: '#5b3553', c2: '#8f5a84', glyph: 'findreplace' },
+  { slug: 'mrj_website_404_monitor', title: '404 Monitor', sub: 'See which broken addresses visitors hit, and fix each one with a one-click redirect', c1: '#991b1b', c2: '#dc2626', glyph: 'brokenlink' },
 ];
 
 const svg = (name, color, size, sw = 2) =>

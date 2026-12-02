@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="website_404_view_list" model="ir.ui.view">
+        <field name="name">mrj.website.404.list</field>
+        <field name="model">mrj.website.404</field>
+        <field name="arch" type="xml">
+            <list create="0" editable="bottom" decoration-muted="state == 'ignored'" decoration-success="state == 'redirected'">
+                <header>
+                    <button name="action_redirect" type="object" string="Redirect selected"/>
+                    <button name="action_ignore" type="object" string="Ignore selected"/>
+                </header>
+                <field name="url"/>
+                <field name="hits"/>
+                <field name="last_seen"/>
+                <field name="last_referrer" optional="show"/>
+                <field name="suggested_url" optional="show"/>
+                <field name="target_url" placeholder="e.g. /shop" readonly="state == 'redirected'"/>
+                <field name="state" widget="badge" decoration-warning="state == 'new'" decoration-success="state == 'redirected'"/>
+                <field name="website_id" groups="website.group_multi_website" optional="hide"/>
+                <button name="action_redirect" type="object" string="Redirect" invisible="state == 'redirected'"/>
+                <button name="action_ignore" type="object" string="Ignore" invisible="state != 'new'"/>
+                <button name="action_reopen" type="object" string="Remove redirect" invisible="state == 'new'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="website_404_view_search" model="ir.ui.view">
+        <field name="name">mrj.website.404.search</field>
+        <field name="model">mrj.website.404</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="url"/>
+                <field name="last_referrer"/>
+                <filter name="to_fix" string="To fix" domain="[('state', '=', 'new')]"/>
+                <filter name="redirected" string="Redirected" domain="[('state', '=', 'redirected')]"/>
+                <filter name="ignored" string="Ignored" domain="[('state', '=', 'ignored')]"/>
+                <separator/>
+                <filter name="last_7" string="Seen in the last 7 days"
+                        domain="[('last_seen', '&gt;=', (context_today() - relativedelta(days=7)).strftime('%Y-%m-%d'))]"/>
+                <group>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_website" string="Website" context="{'group_by': 'website_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="website_404_action" model="ir.actions.act_window">
+        <field name="name">404 errors</field>
+        <field name="res_model">mrj.website.404</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'search_default_to_fix': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No broken addresses yet</p>
+            <p>Every time a visitor lands on a page that does not exist, the address is counted here,
+                with where they came from. Type where it should go and click Redirect.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_mrj_website_404" name="404 errors" action="website_404_action"
+              parent="website.menu_reporting" sequence="40"/>
+
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.mrj.404</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="website.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <block id="website_info_settings" position="inside">
+                <setting id="mrj_404_monitor_setting" string="404 monitor"
+                         help="Count visits to addresses that do not exist, and redirect them in one click.">
+                    <field name="mrj_404_enabled"/>
+                    <div invisible="not mrj_404_enabled">
+                        <button name="action_mrj_404_open" type="object" string="Open 404 errors" class="btn-link p-0 mt-2"/>
+                        <div class="mt-2">
+                            <label for="mrj_404_ignore" class="o_light_label"/>
+                            <field name="mrj_404_ignore" class="w-100"/>
+                        </div>
+                    </div>
+                </setting>
+            </block>
+        </field>
+    </record>
+</odoo>
