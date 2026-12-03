@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="bot_gptbot" model="mrj.ai.bot">
+        <field name="name">GPTBot</field>
+        <field name="company">OpenAI</field>
+        <field name="kind">crawler</field>
+        <field name="purpose">training</field>
+        <field name="ua_token">GPTBot</field>
+        <field name="robots_token">GPTBot</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="bot_oai_searchbot" model="mrj.ai.bot">
+        <field name="name">OAI-SearchBot</field>
+        <field name="company">OpenAI</field>
+        <field name="kind">crawler</field>
+        <field name="purpose">search</field>
+        <field name="ua_token">OAI-SearchBot</field>
+        <field name="robots_token">OAI-SearchBot</field>
+        <field name="sequence">11</field>
+    </record>
+    <record id="bot_chatgpt_user" model="mrj.ai.bot">
+        <field name="name">ChatGPT-User</field>
+        <field name="company">OpenAI</field>
+        <field name="kind">crawler</field>
+        <field name="purpose">user</field>
+        <field name="ua_token">ChatGPT-User</field>
+        <field name="robots_token">ChatGPT-User</field>
+        <field name="sequence">12</field>
+    </record>
+    <record id="bot_claudebot" model="mrj.ai.bot">
+        <field name="name">ClaudeBot</field>
+        <field name="company">Anthropic</field>
+        <field name="kind">crawler</field>
+        <field name="purpose">training</field>
+        <field name="ua_token">ClaudeBot</field>
+        <field name="robots_token">ClaudeBot</field>
+        <field name="sequence">13</field>
+    </record>
+    <record id="bot_claude_searchbot" model="mrj.ai.bot">
+        <field name="name">Claude-SearchBot</field>
+        <field name="company">Anthropic</field>
+        <field name="kind">crawler</field>
+        <field name="purpose">search</field>
+        <field name="ua_token">Claude-SearchBot</field>
+        <field name="robots_token">Claude-SearchBot</field>
+        <field name="sequence">14</field>
+    </record>
+    <record id="bot_claude_user" model="mrj.ai.bot">
+        <field name="name">Claude-User</field>
+        <field name="company">Anthropic</field>
+        <field name="kind">crawler</field>
+        <field name="purpose">user</field>
+        <field name="ua_token">Claude-User</field>
+        <field name="robots_token">Claude-User</field>
+        <field name="sequence">15</field>
+    </record>
+    <record id="bot_perplexitybot" model="mrj.ai.bot">
+        <field name="name">PerplexityBot</field>
+        <field name="company">Perplexity</field>
+        <field name="kind">crawler</field>
+        <field name="purpose">search</field>
+        <field name="ua_token">PerplexityBot</field>
+        <field name="robots_token">PerplexityBot</field>
+        <field name="sequence">16</field>
+    </record>
+    <record id="bot_perplexity_user" model="mrj.ai.bot">
+        <field name="name">Perplexity-User</field>
+        <field name="company">Perplexity</field>
+        <field name="kind">crawler</field>
+        <field name="purpose">user</field>
+        <field name="ua_token">Perplexity-User</field>
+        <field name="robots_token">Perplexity-User</field>
+        <field name="sequence">17</field>
+    </record>
+    <record id="bot_google_extended" model="mrj.ai.bot">
+        <field name="name">Google-Extended</field>
+        <field name="company">Google</field>
+        <field name="kind">crawler</field>
+        <field name="purpose">training</field>
+        <field name="note">Only a robots.txt name: it never shows up in the log</field>
+        <field name="robots_token">Google-Extended</field>
+        <field name="sequence">18</field>
+    </record>
+    <record id="bot_applebot_extended" model="mrj.ai.bot">
+        <field name="name">Applebot-Extended</field>
+        <field name="company">Apple</field>
+        <field name="kind">crawler</field>
+        <field name="purpose">training</field>
+        <field name="note">Only a robots.txt name: it never shows up in the log</field>
+        <field name="robots_token">Applebot-Extended</field>
+        <field name="sequence">19</field>
+    </record>
+    <record id="bot_meta_externalagent" model="mrj.ai.bot">
+        <field name="name">meta-externalagent</field>
+        <field name="company">Meta</field>
+        <field name="kind">crawler</field>
+        <field name="purpose">training</field>
+        <field name="ua_token">meta-externalagent</field>
+        <field name="robots_token">meta-externalagent</field>
+        <field name="sequence">20</field>
+    </record>
+    <record id="bot_meta_externalfetcher" model="mrj.ai.bot">
+        <field name="name">Meta-ExternalFetcher</field>
+        <field name="company">Meta</field>
+        <field name="kind">crawler</field>
+        <field name="purpose">user</field>
+        <field name="ua_token">meta-externalfetcher</field>
+        <field name="robots_token">Meta-ExternalFetcher</field>
+        <field name="sequence">21</field>
+    </record>
+    <record id="bot_bytespider" model="mrj.ai.bot">
+        <field name="name">Bytespider</field>
+        <field name="company">ByteDance</field>
+        <field name="kind">crawler</field>
+        <field name="purpose">training</field>
+        <field name="ua_token">Bytespider</field>
+        <field name="robots_token">Bytespider</field>
+        <field name="sequence">22</field>
+    </record>
+    <record id="bot_ccbot" model="mrj.ai.bot">
+        <field name="name">CCBot</field>
+        <field name="company">Common Crawl</field>
+        <field name="kind">crawler</field>
+        <field name="purpose">training</field>
+        <field name="ua_token">CCBot</field>
+        <field name="robots_token">CCBot</field>
+        <field name="sequence">23</field>
+    </record>
+    <record id="bot_amazonbot" model="mrj.ai.bot">
+        <field name="name">Amazonbot</field>
+        <field name="company">Amazon</field>
+        <field name="kind">crawler</field>
+        <field name="purpose">mixed</field>
+        <field name="ua_token">Amazonbot</field>
+        <field name="robots_token">Amazonbot</field>
+        <field name="sequence">24</field>
+    </record>
+    <record id="bot_duckassistbot" model="mrj.ai.bot">
+        <field name="name">DuckAssistBot</field>
+        <field name="company">DuckDuckGo</field>
+        <field name="kind">crawler</field>
+        <field name="purpose">search</field>
+        <field name="ua_token">DuckAssistBot</field>
+        <field name="robots_token">DuckAssistBot</field>
+        <field name="sequence">25</field>
+    </record>
+    <record id="bot_mistralai_user" model="mrj.ai.bot">
+        <field name="name">MistralAI-User</field>
+        <field name="company">Mistral AI</field>
+        <field name="kind">crawler</field>
+        <field name="purpose">user</field>
+        <field name="ua_token">MistralAI-User</field>
+        <field name="robots_token">MistralAI-User</field>
+        <field name="sequence">26</field>
+    </record>
+    <record id="ref_chatgpt" model="mrj.ai.bot">
+        <field name="name">ChatGPT</field>
+        <field name="company">OpenAI</field>
+        <field name="kind">referral</field>
+        <field name="ref_hosts">chatgpt.com,chat.openai.com</field>
+        <field name="sequence">100</field>
+    </record>
+    <record id="ref_perplexity" model="mrj.ai.bot">
+        <field name="name">Perplexity</field>
+        <field name="company">Perplexity</field>
+        <field name="kind">referral</field>
+        <field name="ref_hosts">perplexity.ai</field>
+        <field name="sequence">101</field>
+    </record>
+    <record id="ref_claude" model="mrj.ai.bot">
+        <field name="name">Claude</field>
+        <field name="company">Anthropic</field>
+        <field name="kind">referral</field>
+        <field name="ref_hosts">claude.ai</field>
+        <field name="sequence">102</field>
+    </record>
+    <record id="ref_gemini" model="mrj.ai.bot">
+        <field name="name">Gemini</field>
+        <field name="company">Google</field>
+        <field name="kind">referral</field>
+        <field name="ref_hosts">gemini.google.com,bard.google.com</field>
+        <field name="sequence">103</field>
+    </record>
+    <record id="ref_copilot" model="mrj.ai.bot">
+        <field name="name">Microsoft Copilot</field>
+        <field name="company">Microsoft</field>
+        <field name="kind">referral</field>
+        <field name="ref_hosts">copilot.microsoft.com</field>
+        <field name="sequence">104</field>
+    </record>
+    <record id="ref_deepseek" model="mrj.ai.bot">
+        <field name="name">DeepSeek</field>
+        <field name="company">DeepSeek</field>
+        <field name="kind">referral</field>
+        <field name="ref_hosts">chat.deepseek.com</field>
+        <field name="sequence">105</field>
+    </record>
+    <record id="ref_grok" model="mrj.ai.bot">
+        <field name="name">Grok</field>
+        <field name="company">xAI</field>
+        <field name="kind">referral</field>
+        <field name="ref_hosts">grok.com</field>
+        <field name="sequence">106</field>
+    </record>
+    <record id="ref_meta_ai" model="mrj.ai.bot">
+        <field name="name">Meta AI</field>
+        <field name="company">Meta</field>
+        <field name="kind">referral</field>
+        <field name="ref_hosts">meta.ai</field>
+        <field name="sequence">107</field>
+    </record>
+    <record id="ref_le_chat" model="mrj.ai.bot">
+        <field name="name">Le Chat</field>
+        <field name="company">Mistral AI</field>
+        <field name="kind">referral</field>
+        <field name="ref_hosts">chat.mistral.ai</field>
+        <field name="sequence">108</field>
+    </record>
+</odoo>

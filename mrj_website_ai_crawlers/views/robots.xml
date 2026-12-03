@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="robots_block_ai_bots" inherit_id="website.robots" name="Block chosen AI bots">
+        <xpath expr="." position="inside">
+<t t-translation="off"><t t-foreach="website.sudo().mrj_ai_blocked_bot_ids" t-as="mrj_bot">
+
+User-agent: <t t-out="mrj_bot.robots_token"/>
+Disallow: /
+</t></t>
+        </xpath>
+    </template>
+</odoo>

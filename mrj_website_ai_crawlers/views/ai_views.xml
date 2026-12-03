@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ai_visit_view_list" model="ir.ui.view">
+        <field name="name">mrj.ai.visit.list</field>
+        <field name="model">mrj.ai.visit</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" decoration-danger="last_status == 404">
+                <field name="day"/>
+                <field name="bot_id"/>
+                <field name="company" optional="show"/>
+                <field name="kind" optional="hide"/>
+                <field name="path"/>
+                <field name="hits" sum="Total"/>
+                <field name="last_status" optional="show"/>
+                <field name="last_seen" optional="show"/>
+                <field name="website_id" groups="website.group_multi_website" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="ai_visit_view_pivot" model="ir.ui.view">
+        <field name="name">mrj.ai.visit.pivot</field>
+        <field name="model">mrj.ai.visit</field>
+        <field name="arch" type="xml">
+            <pivot string="AI visits">
+                <field name="bot_id" type="row"/>
+                <field name="day" interval="week" type="col"/>
+                <field name="hits" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="ai_visit_view_graph" model="ir.ui.view">
+        <field name="name">mrj.ai.visit.graph</field>
+        <field name="model">mrj.ai.visit</field>
+        <field name="arch" type="xml">
+            <graph string="AI visits" type="line">
+                <field name="day" interval="day"/>
+                <field name="bot_id"/>
+                <field name="hits" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="ai_visit_view_search" model="ir.ui.view">
+        <field name="name">mrj.ai.visit.search</field>
+        <field name="model">mrj.ai.visit</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="path"/>
+                <field name="bot_id"/>
+                <field name="company"/>
+                <filter name="crawlers" string="AI bots" domain="[('kind', '=', 'crawler')]"/>
+                <filter name="referrals" string="Visitors from AI assistants" domain="[('kind', '=', 'referral')]"/>
+                <separator/>
+                <filter name="not_found" string="Pages that do not exist (404)" domain="[('last_status', '=', 404)]"/>
+                <separator/>
+                <filter name="last_7" string="Last 7 days"
+                        domain="[('day', '&gt;=', (context_today() - relativedelta(days=7)).strftime('%Y-%m-%d'))]"/>
+                <filter name="last_30" string="Last 30 days"
+                        domain="[('day', '&gt;=', (context_today() - relativedelta(days=30)).strftime('%Y-%m-%d'))]"/>
+                <group>
+                    <filter name="group_bot" string="Bot or assistant" context="{'group_by': 'bot_id'}"/>
+                    <filter name="group_path" string="Page" context="{'group_by': 'path'}"/>
+                    <filter name="group_day" string="Day" context="{'group_by': 'day:day'}"/>
+                    <filter name="group_website" string="Website" context="{'group_by': 'website_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="ai_visit_action" model="ir.actions.act_window">
+        <field name="name">AI bots</field>
+        <field name="res_model">mrj.ai.visit</field>
+        <field name="view_mode">list,pivot,graph</field>
+        <field name="context">{'search_default_crawlers': 1, 'search_default_last_30': 1, 'search_default_group_bot': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No AI bot has visited yet</p>
+            <p>Each time an AI bot such as GPTBot, ClaudeBot or PerplexityBot reads a page of your website, it is
+                counted here: which bot, which page, on which day, and what the site answered.</p>
+        </field>
+    </record>
+
+    <record id="ai_referral_action" model="ir.actions.act_window">
+        <field name="name">Visitors from AI assistants</field>
+        <field name="res_model">mrj.ai.visit</field>
+        <field name="view_mode">list,pivot,graph</field>
+        <field name="context">{'search_default_referrals': 1, 'search_default_last_30': 1, 'search_default_group_bot': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No visitors from AI assistants yet</p>
+            <p>When someone clicks a link to your site in ChatGPT, Perplexity, Claude, Gemini or Copilot, the page
+                they land on is counted here.</p>
+        </field>
+    </record>
+
+    <record id="ai_bot_view_list" model="ir.ui.view">
+        <field name="name">mrj.ai.bot.list</field>
+        <field name="model">mrj.ai.bot</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="company"/>
+                <field name="kind" optional="hide"/>
+                <field name="purpose" invisible="kind != 'crawler'"/>
+                <field name="ua_token" invisible="kind != 'crawler'" optional="hide"/>
+                <field name="robots_token" invisible="kind != 'crawler'" optional="show"/>
+                <field name="ref_hosts" invisible="kind != 'referral'" optional="show"/>
+                <field name="hits_30"/>
+                <field name="last_seen"/>
+                <field name="note" optional="hide"/>
+                <field name="active" widget="boolean_toggle" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="ai_bot_view_search" model="ir.ui.view">
+        <field name="name">mrj.ai.bot.search</field>
+        <field name="model">mrj.ai.bot</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="company"/>
+                <filter name="crawlers" string="AI bots" domain="[('kind', '=', 'crawler')]"/>
+                <filter name="referrals" string="AI assistants" domain="[('kind', '=', 'referral')]"/>
+                <separator/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="ai_bot_action" model="ir.actions.act_window">
+        <field name="name">AI bots and assistants</field>
+        <field name="res_model">mrj.ai.bot</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <menuitem id="menu_mrj_ai_root" name="AI crawlers" parent="website.menu_reporting" sequence="45"/>
+    <menuitem id="menu_mrj_ai_visits" name="AI bots" action="ai_visit_action" parent="menu_mrj_ai_root" sequence="10"/>
+    <menuitem id="menu_mrj_ai_referrals" name="Visitors from AI assistants" action="ai_referral_action"
+              parent="menu_mrj_ai_root" sequence="20"/>
+    <menuitem id="menu_mrj_ai_bots" name="Bots and assistants list" action="ai_bot_action"
+              parent="menu_mrj_ai_root" sequence="30"/>
+
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.mrj.ai.crawlers</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="website.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <block id="website_info_settings" position="inside">
+                <setting id="mrj_ai_crawlers_setting" string="AI crawler monitor"
+                         help="Count the AI bots that read this website and the visitors AI assistants send to it.">
+                    <field name="mrj_ai_enabled"/>
+                    <div invisible="not mrj_ai_enabled">
+                        <button name="action_mrj_ai_open" type="object" string="Open AI bots" class="btn-link p-0 mt-2"/>
+                    </div>
+                    <div class="mt-2">
+                        <label for="mrj_ai_blocked_bot_ids" class="o_light_label"/>
+                        <field name="mrj_ai_blocked_bot_ids" widget="many2many_tags" class="w-100"
+                               placeholder="e.g. GPTBot, Bytespider"/>
+                    </div>
+                </setting>
+            </block>
+        </field>
+    </record>
+</odoo>
