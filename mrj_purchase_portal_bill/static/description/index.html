@@ -1,0 +1,74 @@
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <div class="oe_span12">
+            <h2 class="oe_slogan">Vendor Bill Upload on the Portal</h2>
+            <h3 class="oe_slogan">Vendors upload their bill on the purchase order page of your portal. Odoo makes a draft vendor bill, linked to the order, with their file attached</h3>
+        </div>
+        <div class="oe_span12">
+            <div class="oe_demo oe_picture oe_screenshot">
+                <img src="main_screenshot.png" alt="The vendor's purchase order page with the uploaded bill and its status"/>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container oe_dark">
+    <div class="oe_row oe_spaced">
+        <div class="oe_span12">
+            <h2 class="oe_slogan">What it does</h2>
+        </div>
+        <div class="oe_span12">
+            <ul>
+                <li><b>No more bills lost in email.</b> On a confirmed purchase order in the portal, the vendor picks the
+                    file (PDF, PNG or JPG, up to 10 MB), types their bill number and, if they like, the bill date, the total
+                    and a note for the buyer.</li>
+                <li><b>A draft bill, linked to the order.</b> Odoo creates the vendor bill the same way the "Create Bill"
+                    button does: vendor, currency, payment terms and one line per order line, each linked to its purchase
+                    line. The bill shows on the order and in Odoo's PO matching.</li>
+                <li><b>Sensible quantities.</b> Lines use the quantity still to bill. If nothing has been received yet, they
+                    use the ordered quantity not billed yet, and the chatter says so.</li>
+                <li><b>The file is on the bill.</b> The vendor's file is attached and shown in the bill's preview, and the
+                    chatter records who uploaded it, the bill number, the total the vendor stated and their note.</li>
+                <li><b>The buyer is told.</b> The order's buyer gets a to-do activity on the new bill, and the order's
+                    chatter links to it.</li>
+                <li><b>The vendor sees the status.</b> The portal lists the bills uploaded on that order: received and
+                    being checked, approved, partly paid, paid, or rejected.</li>
+                <li><b>One menu for all of them.</b> <b>Purchase &gt; Orders &gt; Bills Uploaded by Vendors</b>, plus an
+                    "Uploaded by vendor" filter on the bills list and a banner on each uploaded draft.</li>
+            </ul>
+            <div class="oe_demo oe_picture oe_screenshot">
+                <img src="screenshot_bill.png" alt="A draft vendor bill created from a portal upload, linked to the purchase order"/>
+            </div>
+            <div class="oe_demo oe_picture oe_screenshot">
+                <img src="screenshot_list.png" alt="The list of bills uploaded by vendors"/>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <div class="oe_span12">
+            <h2 class="oe_slogan">Setup</h2>
+        </div>
+        <div class="oe_span12">
+            <ol>
+                <li>Install the app (it needs Purchase and the portal).</li>
+                <li>Send the purchase order to the vendor as usual. The link in the email opens the order in the portal,
+                    with a new <b>Your bills for this order</b> section once the order is confirmed.</li>
+                <li>Check new bills from the buyer's activity or the new menu, then confirm them as usual.</li>
+            </ol>
+            <div class="oe_demo oe_picture oe_screenshot">
+                <img src="screenshot_form.png" alt="The upload form on the portal purchase order page"/>
+            </div>
+            <p>
+                <b>Safe by design.</b> Only someone with access to the order (the vendor's portal login or the order's
+                secure link) can upload. Files are checked by their content, not their name, and only PDF, PNG and JPG are
+                accepted. A bill number the vendor has already used is refused, uploads are limited to 5 per order per day,
+                requests for quotation and cancelled orders take no uploads, and a hidden field stops simple spam bots.
+                Nothing is posted to your accounts: every upload stays a draft until someone in your team confirms it.
+            </p>
+            <p>Free, LGPL-3. Questions and ideas: <a href="https://github.com/thisismairaj/odoo-apps/issues">GitHub issues</a>.</p>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_account_bill_filter_portal_upload" model="ir.ui.view">
+        <field name="name">account.move.search.mrj.portal.bill</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_account_invoice_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <separator/>
+                <filter name="mrj_portal_upload" string="Uploaded by vendor" domain="[('mrj_portal_upload', '=', True)]"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_move_form_portal_upload" model="ir.ui.view">
+        <field name="name">account.move.form.mrj.portal.bill</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <div class="alert alert-info mb-0" role="status" invisible="not mrj_portal_upload or state != 'draft'">
+                    The vendor uploaded this bill on the portal for <field name="mrj_portal_order_id" readonly="1" class="oe_inline"/>.
+                    Check the attached file and the quantities before you confirm it.
+                </div>
+            </xpath>
+            <xpath expr="//sheet" position="inside">
+                <field name="mrj_portal_upload" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_portal_uploaded_bills" model="ir.actions.act_window">
+        <field name="name">Bills uploaded by vendors</field>
+        <field name="res_model">account.move</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('move_type', '=', 'in_invoice'), ('mrj_portal_upload', '=', True)]</field>
+        <field name="context">{'default_move_type': 'in_invoice', 'search_default_draft': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No bills uploaded yet</p>
+            <p>Vendors upload their bills on the purchase order page of your portal. Send them the order by email: the link opens that page.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_portal_uploaded_bills" name="Bills Uploaded by Vendors" action="action_portal_uploaded_bills"
+              parent="purchase.menu_procurement_management" sequence="25"/>
+</odoo>
