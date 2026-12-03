@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ab_test_view_list" model="ir.ui.view">
+        <field name="name">mrj.ab.test.list</field>
+        <field name="model">mrj.ab.test</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state == 'stopped'" decoration-info="state == 'draft'">
+                <field name="name"/>
+                <field name="url_a"/>
+                <field name="goal_url"/>
+                <field name="views_a"/>
+                <field name="rate_a"/>
+                <field name="views_b"/>
+                <field name="rate_b"/>
+                <field name="confidence" optional="show"/>
+                <field name="result"/>
+                <field name="state" widget="badge" decoration-success="state == 'running'"/>
+                <field name="website_id" groups="website.group_multi_website" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="ab_test_view_form" model="ir.ui.view">
+        <field name="name">mrj.ab.test.form</field>
+        <field name="model">mrj.ab.test</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_start" type="object" string="Start test" class="btn-primary"
+                            invisible="state == 'running'"/>
+                    <button name="action_stop" type="object" string="Stop" invisible="state != 'running'"/>
+                    <button name="action_keep_b" type="object" string="Keep B" invisible="state == 'draft'"
+                            confirm="Page A's content is replaced by page B's content (same address). You can undo this from this test. Continue?"/>
+                    <button name="action_undo_keep_b" type="object" string="Undo Keep B" invisible="not backup_arch"/>
+                    <button name="action_reset" type="object" string="Reset counts" invisible="state == 'draft'"
+                            confirm="Set all visitors and conversions back to zero?"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Shorter contact page"/></h1>
+                    </div>
+                    <group>
+                        <group string="What is tested">
+                            <field name="website_id" groups="website.group_multi_website" readonly="state == 'running'"/>
+                            <field name="page_a_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+                            <field name="url_a" widget="url"/>
+                            <field name="page_b_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+                            <field name="url_b"/>
+                            <field name="split" readonly="state == 'running'"/>
+                            <field name="goal_url" placeholder="/contactus-thank-you" readonly="state == 'running'"/>
+                        </group>
+                        <group string="Result">
+                            <field name="result" class="fw-bold"/>
+                            <field name="views_a"/>
+                            <field name="conversions_a"/>
+                            <field name="rate_a"/>
+                            <field name="views_b"/>
+                            <field name="conversions_b"/>
+                            <field name="rate_b"/>
+                            <field name="uplift"/>
+                            <field name="confidence"/>
+                            <field name="date_start"/>
+                            <field name="date_stop" invisible="not date_stop"/>
+                            <field name="backup_arch" invisible="1"/>
+                        </group>
+                    </group>
+                    <div class="text-muted">
+                        <p>How to set it up: in Website &gt; Site &gt; Pages, duplicate page A, change the copy (headline,
+                            button, layout) and leave the copy unpublished. Pick it as page B and click Start test.
+                            Visitors in group B see the copy at page A's address, and keep seeing the same version on
+                            later visits. Search engine bots and your own team always see page A.</p>
+                        <p>A winner is named once each version has 100 visitors and the difference is 95% certain.</p>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="ab_test_view_search" model="ir.ui.view">
+        <field name="name">mrj.ab.test.search</field>
+        <field name="model">mrj.ab.test</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="page_a_id"/>
+                <filter name="running" string="Running" domain="[('state', '=', 'running')]"/>
+                <filter name="stopped" string="Stopped" domain="[('state', '=', 'stopped')]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="ab_test_action" model="ir.actions.act_window">
+        <field name="name">A/B tests</field>
+        <field name="res_model">mrj.ab.test</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Test two versions of a page</p>
+            <p>Duplicate a page, change the copy, and show it to part of your visitors. Count how many of each group
+                reach your goal page, such as the contact thank-you page or the order confirmation.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_mrj_ab_test" name="A/B tests" action="ab_test_action" parent="website.menu_content" sequence="15"/>
+</odoo>
