@@ -1,0 +1,72 @@
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <div class="oe_span12">
+            <h2 class="oe_slogan">Website A/B Test: Split Visitors Between Two Pages</h2>
+            <h3 class="oe_slogan">Free A/B testing for Odoo Community websites. Show part of your visitors another version of a page, at the same address, and see which version brings more sign-ups, carts or orders</h3>
+        </div>
+        <div class="oe_span12">
+            <div class="oe_demo oe_picture oe_screenshot">
+                <img src="main_screenshot.png" alt="The contact page as group A sees it, and the version with a new headline that group B sees at the same address"/>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container oe_dark">
+    <div class="oe_row oe_spaced">
+        <div class="oe_span12">
+            <h2 class="oe_slogan">What it does</h2>
+        </div>
+        <div class="oe_span12">
+            <ul>
+                <li><b>Two versions, one address.</b> Page A is the page visitors open. Page B is a copy you changed (a
+                    new headline, button or layout). Visitors in group B see the copy at page A's address, so links,
+                    menus and search results stay the same.</li>
+                <li><b>You choose the split.</b> 50/50 by default, or send only 10% of visitors to the new version.</li>
+                <li><b>Each visitor keeps their version.</b> A cookie remembers the group, so returning visitors see the
+                    same page and are counted once.</li>
+                <li><b>Count what matters.</b> Pick a goal page: the contact form's thank-you page, the cart, or the order
+                    confirmation. A visitor who reaches it after seeing A or B is counted once as a conversion.</li>
+                <li><b>A clear result.</b> Visitors, conversions and conversion rate for each version, how much better B
+                    does than A, and the confidence from a standard two-proportion test. A winner is named only when
+                    each version has 100 visitors and the difference is 95% certain.</li>
+                <li><b>Keep B in one click.</b> Page B's content replaces page A's content at the same address, and you
+                    can undo it from the test.</li>
+            </ul>
+            <div class="oe_demo oe_picture oe_screenshot">
+                <img src="screenshot_form.png" alt="A running A/B test with visitors, conversions, rates and confidence for each version"/>
+            </div>
+            <div class="oe_demo oe_picture oe_screenshot">
+                <img src="screenshot_list.png" alt="The list of A/B tests"/>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <div class="oe_span12">
+            <h2 class="oe_slogan">Setup</h2>
+        </div>
+        <div class="oe_span12">
+            <ol>
+                <li>Install the app (it needs only Website).</li>
+                <li>In <b>Website &gt; Site &gt; Pages</b>, duplicate the page you want to test, edit the copy and leave it
+                    unpublished.</li>
+                <li>Open <b>Website &gt; Site &gt; A/B tests</b>, pick page A, page B and the goal page, and click
+                    <b>Start test</b>.</li>
+            </ol>
+            <p>
+                <b>Safe for SEO and your team.</b> Search engine bots and your own logged-in users always see page A and
+                are not counted, so editing the page works as usual. The copy is kept out of search engines. Test pages
+                are sent with "Cache-Control: private" so a CDN does not show one version to everyone; if your CDN
+                caches HTML regardless, exclude the tested page from its cache.
+            </p>
+            <p>
+                Works for pages built in the website editor (Website &gt; Site &gt; Pages), not for shop product pages or
+                blog posts. One running test per page.
+            </p>
+            <p>Free, LGPL-3. Questions and ideas: <a href="https://github.com/thisismairaj/odoo-apps/issues">GitHub issues</a>.</p>
+        </div>
+    </div>
+</section>
