@@ -17,6 +17,7 @@ const G = {
   findreplace: '<circle cx="10" cy="10" r="6.5"/><path d="M15 15l5.5 5.5"/><path d="M7 8.6h5.2l-1.6-1.6M13 11.4H7.8l1.6 1.6"/>',
   billupload: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 18v-6M9.5 14.5L12 12l2.5 2.5"/>',
   aibot: '<rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4.5V8M9 13v1.2M15 13v1.2M9.5 17h5"/><circle cx="12" cy="3.5" r="1"/><path d="M2 13v3M22 13v3"/>',
+  abtest: '<rect x="2.5" y="4" width="8" height="16" rx="1.5"/><rect x="13.5" y="4" width="8" height="16" rx="1.5"/><path d="M4.8 13.5l1.7-5 1.7 5M5.4 11.8h2.2M16 8.5h1.7a1.3 1.3 0 0 1 0 2.6H16zM16 11.1h2a1.3 1.3 0 0 1 0 2.6h-2zM16 8.5v5.2"/>',
 };
 
 const APPS = [
@@ -32,6 +33,7 @@ const APPS = [
   { slug: 'mrj_website_404_monitor', title: '404 Monitor', sub: 'See which broken addresses visitors hit, and fix each one with a one-click redirect', c1: '#991b1b', c2: '#dc2626', glyph: 'brokenlink' },
   { slug: 'mrj_purchase_portal_bill', title: 'Vendor Bill Upload', sub: 'Vendors upload their bill on the purchase order in the portal. You get a linked draft bill', c1: '#1e3a8a', c2: '#2563eb', glyph: 'billupload' },
   { slug: 'mrj_website_ai_crawlers', title: 'AI Crawler Monitor', sub: 'See which AI bots read your site and which visitors ChatGPT, Perplexity or Claude send you', c1: '#3730a3', c2: '#6366f1', glyph: 'aibot' },
+  { slug: 'mrj_website_ab_test', title: 'Website A/B Test', sub: 'Show half your visitors a new version of a page and see which one gets more sign-ups', c1: '#0e7490', c2: '#06b6d4', glyph: 'abtest' },
 ];
 
 const svg = (name, color, size, sw = 2) =>
