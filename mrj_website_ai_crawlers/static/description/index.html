@@ -1,0 +1,73 @@
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <div class="oe_span12">
+            <h2 class="oe_slogan">AI Crawler Monitor: See Which AI Bots Read Your Site</h2>
+            <h3 class="oe_slogan">Which AI bots read your Odoo website, which pages and how often, which visitors ChatGPT, Perplexity, Claude or Gemini send you, and a one-click block in robots.txt</h3>
+        </div>
+        <div class="oe_span12">
+            <div class="oe_demo oe_picture oe_screenshot">
+                <img src="main_screenshot.png" alt="AI bot visits grouped by bot, with the pages they read and the status the site answered"/>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container oe_dark">
+    <div class="oe_row oe_spaced">
+        <div class="oe_span12">
+            <h2 class="oe_slogan">What it does</h2>
+        </div>
+        <div class="oe_span12">
+            <ul>
+                <li><b>Every AI bot visit, counted.</b> GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot,
+                    Claude-User, PerplexityBot, Perplexity-User, Meta, Bytespider, CCBot, Amazonbot, DuckAssistBot and
+                    MistralAI-User are recognised out of the box. You see the bot, the page, the day, the number of
+                    requests and what your site answered.</li>
+                <li><b>Know why each bot came.</b> Each bot is marked as AI training, AI search, or a fetch for a user
+                    (someone asked the assistant about your page right now).</li>
+                <li><b>Pages AI made up.</b> A bot that asks for a page that does not exist shows in red with its 404, so
+                    you can see which addresses AI assistants invent and redirect them.</li>
+                <li><b>Visitors sent by AI assistants.</b> People who click through from ChatGPT, Perplexity, Claude, Gemini,
+                    Copilot, DeepSeek, Grok, Meta AI or Le Chat are counted on the page they land on, by the page they came
+                    from or by ChatGPT's utm_source.</li>
+                <li><b>Block any bot in one click.</b> Pick bots under Website settings and each one gets its own
+                    "Disallow: /" in your robots.txt, including names that only exist in robots.txt such as
+                    Google-Extended and Applebot-Extended.</li>
+                <li><b>List, pivot and graph views</b> under <b>Website &gt; Reporting &gt; AI crawlers</b>, filters for the
+                    last 7 or 30 days, and grouping by bot, page, day or website.</li>
+                <li><b>Your own list.</b> Add a bot or assistant from the list, or switch one off, without code.</li>
+            </ul>
+            <div class="oe_demo oe_picture oe_screenshot">
+                <img src="screenshot_referrals.png" alt="Visitors who came from ChatGPT, Perplexity and Gemini, by landing page"/>
+            </div>
+            <div class="oe_demo oe_picture oe_screenshot">
+                <img src="screenshot_bots.png" alt="The list of AI bots and assistants with their purpose and recent requests"/>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <div class="oe_span12">
+            <h2 class="oe_slogan">Setup</h2>
+        </div>
+        <div class="oe_span12">
+            <ol>
+                <li>Install the app (it needs only Website). Counting starts at once.</li>
+                <li>Open <b>Website &gt; Reporting &gt; AI crawlers</b>.</li>
+                <li>Optional: block bots under <b>Website &gt; Configuration &gt; Settings &gt; AI crawler monitor</b>.</li>
+            </ol>
+            <div class="oe_demo oe_picture oe_screenshot">
+                <img src="screenshot_settings.png" alt="The AI crawler monitor setting with blocked bots"/>
+            </div>
+            <p>
+                <b>Light and honest.</b> Only requests from known AI bots and visitors arriving from AI assistants are
+                written, one row per bot, page and day, and rows older than 180 days are removed every night. No personal
+                data is stored: no IP addresses and no cookies. Bots are recognised by the user agent they send, which a
+                bad actor can fake, and robots.txt is a request that well-behaved bots follow, not a lock.
+            </p>
+            <p>Free, LGPL-3. Questions and ideas: <a href="https://github.com/thisismairaj/odoo-apps/issues">GitHub issues</a>.</p>
+        </div>
+    </div>
+</section>
