@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="influencer_page" name="Influencer report">
+        <t t-call="website.layout">
+            <t t-set="no_header" t-value="False"/>
+            <div id="wrap" class="o_mrj_influencer">
+                <div class="container py-5" style="max-width: 860px">
+                    <p class="text-muted mb-1">Your code report</p>
+                    <h1 class="mb-1" t-out="record.name"/>
+                    <p class="lead">
+                        Code <strong class="font-monospace" t-out="record.code"/> gives your followers
+                        <strong><t t-out="'%g' % record.discount"/>% off</strong>.
+                    </p>
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <div class="text-muted small mb-1">Your link (opens the shop with the code already added)</div>
+                            <a class="font-monospace text-break" t-att-href="record.share_url" t-out="record.share_url"/>
+                        </div>
+                    </div>
+                    <div class="row g-3 mb-4">
+                        <div class="col-sm-4">
+                            <div class="card h-100"><div class="card-body">
+                                <div class="text-muted small">Orders</div>
+                                <div class="fs-2 fw-bold" t-out="record.order_count"/>
+                            </div></div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="card h-100"><div class="card-body">
+                                <div class="text-muted small">Sales (before tax)</div>
+                                <div class="fs-2 fw-bold" t-out="record.revenue"
+                                     t-options="{'widget': 'monetary', 'display_currency': record.currency_id}"/>
+                            </div></div>
+                        </div>
+                        <div class="col-sm-4" t-if="record.commission">
+                            <div class="card h-100"><div class="card-body">
+                                <div class="text-muted small">Your commission (<t t-out="'%g' % record.commission"/>%)</div>
+                                <div class="fs-2 fw-bold" t-out="record.commission_amount"
+                                     t-options="{'widget': 'monetary', 'display_currency': record.currency_id}"/>
+                            </div></div>
+                        </div>
+                    </div>
+                    <h2 class="h5">Orders with your code</h2>
+                    <p t-if="not rows" class="text-muted">No orders yet. Share your link to get the first one.</p>
+                    <table t-if="rows" class="table table-sm">
+                        <thead><tr><th>Date</th><th class="text-end">Order total (before tax)</th></tr></thead>
+                        <tbody>
+                            <tr t-foreach="rows" t-as="row">
+                                <td t-out="row['date']" t-options="{'widget': 'date'}"/>
+                                <td class="text-end" t-out="row['amount']"
+                                    t-options="{'widget': 'monetary', 'display_currency': record.currency_id}"/>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p t-if="more" class="text-muted small">And <t t-out="more"/> older orders.</p>
+                    <p class="text-muted small mt-4">Only confirmed orders are counted. Customer names are not shown.
+                        Keep this link private: anyone who has it can see these numbers.</p>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

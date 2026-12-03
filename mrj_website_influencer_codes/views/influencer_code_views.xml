@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="influencer_code_view_list" model="ir.ui.view">
+        <field name="name">mrj.influencer.code.list</field>
+        <field name="model">mrj.influencer.code</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="discount"/>
+                <field name="order_count"/>
+                <field name="revenue"/>
+                <field name="commission" optional="show"/>
+                <field name="commission_amount" optional="show"/>
+                <field name="last_order_date" optional="show"/>
+                <field name="website_id" groups="website.group_multi_website" optional="hide"/>
+                <field name="currency_id" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="influencer_code_view_form" model="ir.ui.view">
+        <field name="name">mrj.influencer.code.form</field>
+        <field name="model">mrj.influencer.code</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_new_token" type="object" string="New private link"
+                            confirm="The old private report link stops working. Continue?" invisible="not id"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_orders" type="object" class="oe_stat_button" icon="fa-shopping-cart">
+                            <field name="order_count" widget="statinfo" string="Orders"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Sarah Ahmed"/></h1>
+                    </div>
+                    <group>
+                        <group string="Code">
+                            <field name="code" placeholder="SARAH10"/>
+                            <field name="discount"/>
+                            <field name="commission"/>
+                            <field name="partner_id"/>
+                            <field name="website_id" groups="website.group_multi_website"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="program_id" invisible="not program_id"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                        <group string="Results">
+                            <field name="revenue"/>
+                            <field name="commission_amount"/>
+                            <field name="last_order_date"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="share_url" widget="CopyClipboardChar" invisible="not id"/>
+                            <field name="report_url" widget="CopyClipboardChar" invisible="not id"/>
+                        </group>
+                    </group>
+                    <field name="note" placeholder="Notes: where they post, agreed payout, contact..."/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="influencer_code_view_search" model="ir.ui.view">
+        <field name="name">mrj.influencer.code.search</field>
+        <field name="model">mrj.influencer.code</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="code"/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="influencer_code_action" model="ir.actions.act_window">
+        <field name="name">Influencer codes</field>
+        <field name="res_model">mrj.influencer.code</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Give each influencer their own code</p>
+            <p>Each code becomes a discount code in your shop, with a link that adds it to the cart. See the orders,
+                sales and commission each influencer brings, and send them a private page with their numbers.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_mrj_influencer_codes" name="Influencer codes" action="influencer_code_action"
+              parent="website_sale_loyalty.menu_loyalty" sequence="30"/>
+</odoo>
