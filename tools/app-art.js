@@ -15,6 +15,7 @@ const G = {
   qr: '<rect x="3" y="3" width="7" height="7" rx="1.2"/><rect x="14" y="3" width="7" height="7" rx="1.2"/><rect x="3" y="14" width="7" height="7" rx="1.2"/><path d="M14 14h3v3M20.5 14v.01M14 20.5h3M20.5 18v2.5"/>',
   brokenlink: '<path d="M18.8 13.4l1.7-1.7a4.2 4.2 0 0 0-6-6l-1.7 1.7"/><path d="M5.2 10.6l-1.7 1.7a4.2 4.2 0 0 0 6 6l1.7-1.7"/><path d="M8 2v3M2 8h3M16 22v-3M22 16h-3"/>',
   findreplace: '<circle cx="10" cy="10" r="6.5"/><path d="M15 15l5.5 5.5"/><path d="M7 8.6h5.2l-1.6-1.6M13 11.4H7.8l1.6 1.6"/>',
+  billupload: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 18v-6M9.5 14.5L12 12l2.5 2.5"/>',
 };
 
 const APPS = [
@@ -28,6 +29,7 @@ const APPS = [
   { slug: 'mrj_maintenance_qr', title: 'Equipment QR Codes', sub: 'Scan the sticker, report a breakdown with a photo. No login needed', c1: '#0f766e', c2: '#14b8a6', glyph: 'qr' },
   { slug: 'mrj_website_find_replace', title: 'Website Find & Replace', sub: 'Change text on every page, menu, post and product at once. Preview and undo', c1: '#5b3553', c2: '#8f5a84', glyph: 'findreplace' },
   { slug: 'mrj_website_404_monitor', title: '404 Monitor', sub: 'See which broken addresses visitors hit, and fix each one with a one-click redirect', c1: '#991b1b', c2: '#dc2626', glyph: 'brokenlink' },
+  { slug: 'mrj_purchase_portal_bill', title: 'Vendor Bill Upload', sub: 'Vendors upload their bill on the purchase order in the portal. You get a linked draft bill', c1: '#1e3a8a', c2: '#2563eb', glyph: 'billupload' },
 ];
 
 const svg = (name, color, size, sw = 2) =>
