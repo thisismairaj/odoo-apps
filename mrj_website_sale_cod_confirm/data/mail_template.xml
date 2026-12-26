@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mail_template_cod_request" model="mail.template">
+        <field name="name">COD: please confirm your order</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="subject">Please confirm your order {{ object.name }}</field>
+        <field name="partner_to">{{ object.partner_id.id }}</field>
+        <field name="auto_delete" eval="True"/>
+        <field name="body_html" type="html">
+<div style="margin:0;padding:0;font-size:14px">
+    <p>Hello <t t-out="object.partner_id.name or ''"/>,</p>
+    <p>Thank you for your order <strong t-out="object.name"/> of
+        <strong t-out="format_amount(object.amount_total, object.currency_id)"/>, to be paid in cash on delivery.</p>
+    <p>Please confirm it so we can send it to you:</p>
+    <p style="margin:20px 0">
+        <a t-att-href="object._mrj_cod_url()"
+           style="background-color:#047857;color:#ffffff;padding:10px 18px;border-radius:6px;text-decoration:none;font-weight:bold">
+            Confirm my order</a>
+    </p>
+    <p t-if="object._mrj_cod_whatsapp_url()">Or confirm on WhatsApp:
+        <a t-att-href="object._mrj_cod_whatsapp_url()">send us "CONFIRM <t t-out="object.name"/>"</a>.</p>
+    <p>If you did not place this order, open the link and choose "Cancel my order".</p>
+    <p>Thank you,<br/><t t-out="object.company_id.name or ''"/></p>
+</div>
+        </field>
+    </record>
+
+    <record id="mail_template_cod_reminder" model="mail.template">
+        <field name="name">COD: reminder to confirm your order</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="subject">Reminder: your order {{ object.name }} is waiting for your confirmation</field>
+        <field name="partner_to">{{ object.partner_id.id }}</field>
+        <field name="auto_delete" eval="True"/>
+        <field name="body_html" type="html">
+<div style="margin:0;padding:0;font-size:14px">
+    <p>Hello <t t-out="object.partner_id.name or ''"/>,</p>
+    <p>Your cash on delivery order <strong t-out="object.name"/> is ready to go, but we have not heard from you yet.
+        We send it as soon as you confirm.</p>
+    <p style="margin:20px 0">
+        <a t-att-href="object._mrj_cod_url()"
+           style="background-color:#047857;color:#ffffff;padding:10px 18px;border-radius:6px;text-decoration:none;font-weight:bold">
+            Confirm my order</a>
+    </p>
+    <p t-if="object._mrj_cod_whatsapp_url()">Or confirm on WhatsApp:
+        <a t-att-href="object._mrj_cod_whatsapp_url()">send us "CONFIRM <t t-out="object.name"/>"</a>.</p>
+    <p>Thank you,<br/><t t-out="object.company_id.name or ''"/></p>
+</div>
+        </field>
+    </record>
+</odoo>
