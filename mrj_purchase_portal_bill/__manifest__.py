@@ -2,7 +2,7 @@
     "name": "Vendor Bill Upload on the Portal",
     "summary": "Free: vendors upload their bill (PDF or photo) on the purchase order page of your portal. Odoo creates "
     "the draft vendor bill, linked to the PO lines, with the file attached, and gives the buyer a to-do to check it.",
-    "version": "18.0.1.0.0",
+    "version": "18.0.1.0.1",
     "category": "Inventory/Purchase",
     "author": "Softstribe Ventures",
     "website": "https://softstribe.com",

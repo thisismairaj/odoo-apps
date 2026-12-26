@@ -2,7 +2,7 @@
     "name": "Honest Sales Popup: Real Recent Orders",
     "summary": "A small social proof popup for your eCommerce shop that only shows the truth: real recent orders, "
     "real product views today and your own trust messages. No fake orders, ever.",
-    "version": "18.0.1.0.3",
+    "version": "18.0.1.0.4",
     "category": "Website/eCommerce",
     "author": "Softstribe Ventures",
     "website": "https://softstribe.com",

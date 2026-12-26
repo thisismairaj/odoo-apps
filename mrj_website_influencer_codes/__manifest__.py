@@ -2,7 +2,7 @@
     "name": "Influencer Codes: Discount Code and Sales Report per Influencer",
     "summary": "Free: give each influencer their own discount code and share link, see the orders, revenue and commission "
     "each code brings, and send the influencer a private page with their own numbers.",
-    "version": "18.0.1.0.0",
+    "version": "18.0.1.0.1",
     "category": "Website/Website",
     "author": "Softstribe Ventures",
     "website": "https://softstribe.com",

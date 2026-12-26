@@ -2,7 +2,7 @@
     "name": "Website A/B Test: Split Visitors Between Two Pages",
     "summary": "Free A/B testing for Odoo Community websites: show half your visitors another version of a page, count "
     "who reaches your goal page (thank-you page, cart, order confirmation) and see which version wins.",
-    "version": "18.0.1.0.0",
+    "version": "18.0.1.0.1",
     "category": "Website/Website",
     "author": "Softstribe Ventures",
     "website": "https://softstribe.com",
