@@ -14,5 +14,6 @@ Small Odoo modules, one folder per module. The branch name is the Odoo version (
 | `mrj_maintenance_qr` | Equipment QR Codes: Scan to Report a Problem: a QR label for every Maintenance machine; anyone scans it and reports a breakdown with a photo, without an Odoo login, and Odoo creates the maintenance request. |
 | `mrj_website_find_replace` | Website Find and Replace: change text across pages, page titles and SEO, menus, blog posts and product descriptions, with a preview of every match first and an undo history. Never touches tags or code. |
 | `mrj_website_404_monitor` | 404 Monitor: logs every address visitors hit that does not exist (hits, dates, last referrer), suggests the closest real page and fixes it with a one-click 301 redirect. Skips bot scans by default. |
+| `mrj_website_sale_cod_confirm` | COD Order Confirmation: cash on delivery customers confirm the order from an email link, the thank-you page or WhatsApp before it ships; unconfirmed deliveries are held, with one reminder and filters for the team. No SMS provider needed. |
 
 License: LGPL-3.

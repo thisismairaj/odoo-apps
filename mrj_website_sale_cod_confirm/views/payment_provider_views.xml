@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="payment_provider_form_mrj_cod" model="ir.ui.view">
+        <field name="name">payment.provider.form.mrj.cod</field>
+        <field name="model">payment.provider</field>
+        <field name="inherit_id" ref="payment.payment_provider_form"/>
+        <field name="arch" type="xml">
+            <notebook position="inside">
+                <page string="COD confirmation" name="mrj_cod" invisible="code != 'custom'">
+                    <group>
+                        <group>
+                            <field name="mrj_cod_confirm"/>
+                            <field name="mrj_cod_whatsapp" invisible="not mrj_cod_confirm" placeholder="+923001234567"/>
+                            <field name="mrj_cod_hold_delivery" invisible="not mrj_cod_confirm"/>
+                            <field name="mrj_cod_reminder_hours" invisible="not mrj_cod_confirm"/>
+                        </group>
+                        <div class="text-muted" invisible="not mrj_cod_confirm">
+                            Customers get an email with a Confirm my order link, and see the same button on the
+                            thank-you page. With a WhatsApp number they can also send you "CONFIRM S00012";
+                            then click Confirmed by phone on the order.
+                        </div>
+                    </group>
+                </page>
+            </notebook>
+        </field>
+    </record>
+</odoo>
