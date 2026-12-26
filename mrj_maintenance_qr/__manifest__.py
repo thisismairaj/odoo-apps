@@ -2,7 +2,7 @@
     "name": "Equipment QR Codes: Scan to Report a Problem",
     "summary": "Free QR code labels for your Maintenance equipment. Anyone scans the sticker with a phone, sees the machine "
     "and reports a breakdown (with a photo) without logging in; Odoo creates the maintenance request for the right team.",
-    "version": "20.0.1.0.1",
+    "version": "20.0.1.0.2",
     "category": "Manufacturing/Maintenance",
     "author": "Softstribe Ventures",
     "website": "https://softstribe.com",

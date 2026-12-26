@@ -2,7 +2,7 @@
     "name": "AI Crawler Monitor: See Which AI Bots Read Your Site",
     "summary": "Free: see which AI bots (GPTBot, ClaudeBot, PerplexityBot and more) read your Odoo website, which pages "
     "and how often, plus visitors who arrive from ChatGPT, Perplexity, Claude or Gemini. Block any bot in robots.txt.",
-    "version": "20.0.1.0.0",
+    "version": "20.0.1.0.1",
     "category": "Website/Website",
     "author": "Softstribe Ventures",
     "website": "https://softstribe.com",

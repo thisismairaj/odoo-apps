@@ -3,7 +3,7 @@
     "summary": "Free: customers who order with cash on delivery confirm the order from a link in their email, on the "
     "thank-you page or by WhatsApp before you ship. Unconfirmed orders are held in Inventory, with a reminder and a "
     "filter for your team. No SMS provider needed.",
-    "version": "20.0.1.0.2",
+    "version": "20.0.1.0.3",
     "category": "Website/eCommerce",
     "author": "Softstribe Ventures",
     "website": "https://softstribe.com",
