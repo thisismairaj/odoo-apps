@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_order_form_mrj_cod" model="ir.ui.view">
+        <field name="name">sale.order.form.mrj.cod</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <header position="inside">
+                <button name="action_mrj_cod_confirm" type="object" string="Confirmed by phone"
+                        class="btn-primary" invisible="mrj_cod_state != 'pending'"
+                        confirm="Mark this order as confirmed by the customer?"/>
+                <button name="action_mrj_cod_resend" type="object" string="Resend confirmation"
+                        invisible="mrj_cod_state != 'pending'"/>
+            </header>
+            <sheet position="before">
+                <div class="alert alert-warning mb-0 text-center" role="alert" invisible="mrj_cod_state != 'pending'">
+                    Cash on delivery: waiting for the customer to confirm this order. Do not ship it yet.
+                </div>
+                <div class="alert alert-danger mb-0 text-center" role="alert" invisible="mrj_cod_state != 'declined'">
+                    The customer declined this cash on delivery order. Do not ship it.
+                </div>
+            </sheet>
+            <xpath expr="//group[@name='sale_header']" position="inside">
+                <field name="mrj_cod_state" invisible="not mrj_cod_state" readonly="1"
+                       decoration-warning="mrj_cod_state == 'pending'" decoration-success="mrj_cod_state == 'confirmed'"
+                       decoration-danger="mrj_cod_state == 'declined'" widget="badge"/>
+                <field name="mrj_cod_answered_via" invisible="not mrj_cod_answered_via"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_order_tree_mrj_cod" model="ir.ui.view">
+        <field name="name">sale.order.list.mrj.cod</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_tree"/>
+        <field name="arch" type="xml">
+            <field name="amount_total" position="before">
+                <field name="mrj_cod_state" optional="show" widget="badge"
+                       decoration-warning="mrj_cod_state == 'pending'" decoration-success="mrj_cod_state == 'confirmed'"
+                       decoration-danger="mrj_cod_state == 'declined'"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_sales_order_filter_mrj_cod" model="ir.ui.view">
+        <field name="name">sale.order.search.mrj.cod</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_sales_order_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[1]" position="before">
+                <filter string="COD to confirm" name="mrj_cod_pending" domain="[('mrj_cod_state', '=', 'pending')]"/>
+                <filter string="COD declined" name="mrj_cod_declined" domain="[('mrj_cod_state', '=', 'declined')]"/>
+                <separator/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
