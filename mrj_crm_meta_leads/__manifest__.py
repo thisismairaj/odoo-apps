@@ -2,7 +2,7 @@
     "name": "Facebook and Instagram Lead Ads to CRM",
     "summary": "Bring Meta Lead Ads (Facebook and Instagram instant forms) into Odoo CRM as leads, every 15 "
     "minutes or in real time by webhook. Per-form sales team, salesperson and tags. No duplicates.",
-    "version": "19.0.1.0.2",
+    "version": "19.0.1.0.3",
     "category": "Sales/CRM",
     "author": "Softstribe Ventures",
     "website": "https://softstribe.com",

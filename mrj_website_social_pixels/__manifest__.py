@@ -2,7 +2,7 @@
     "name": "Snapchat and TikTok Pixel with eCommerce Events",
     "summary": "Free Snap Pixel and TikTok Pixel for your Odoo website and shop: page views, product views, "
     "add to cart and purchases, from the same events Odoo sends to Google Analytics.",
-    "version": "19.0.1.0.1",
+    "version": "19.0.1.0.2",
     "category": "Website/eCommerce",
     "author": "Softstribe Ventures",
     "website": "https://softstribe.com",
